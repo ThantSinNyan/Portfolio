@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thant Sin Nyan — Data Analyst & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --white:   #ffffff;
+  --off:     #f4f4f0;
+  --light:   #ebebeb;
+  --mid:     #c8c8c0;
+  --ink:     #111111;
+  --ink2:    #333333;
+  --muted:   #777770;
+  --accent:  #1a1a1a;
+  --red:     #e63022;
+  --border:  #d8d8d0;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 4rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; letter-spacing: 0.08em;
+  color: var(--ink); text-decoration: none;
+}
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+  font-weight: 500; color: var(--muted); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--ink);
+  padding-top: 72px;
+}
+.hero-left {
+  background: var(--white);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 4rem;
+  border-right: 2px solid var(--ink);
+  position: relative; overflow: hidden;
+}
+.hero-left::after {
+  content: '';
+  position: absolute; bottom: -60px; left: -60px;
+  width: 320px; height: 320px;
+  border-radius: 50%; background: var(--off);
+  z-index: 0;
+}
+.hero-right {
+  background: var(--ink);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 5rem 4rem;
+  position: relative; overflow: hidden;
+}
+.hero-right::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 360px; height: 360px;
+  border-radius: 50%; background: rgba(255,255,255,0.04);
+  z-index: 0;
+}
+.hero-eyebrow {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s ease both;
+}
+.hero-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4.5rem, 9vw, 8rem);
+  line-height: 0.9; letter-spacing: 0.02em;
+  color: var(--ink);
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+.hero-name span { color: var(--red); }
+.hero-role-block {
+  margin-top: 2rem; position: relative; z-index: 1;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-role-block p {
+  font-size: 1rem; color: var(--ink2); line-height: 1.7; max-width: 380px;
+}
+.hero-ctas {
+  display: flex; gap: 1rem; margin-top: 2.5rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.btn {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 0.85rem 1.8rem;
+  text-decoration: none; display: inline-block;
+  transition: all 0.2s;
+}
+.btn-dark { background: var(--ink); color: var(--white); }
+.btn-dark:hover { background: var(--red); transform: translateY(-2px); }
+.btn-outline { border: 2px solid var(--ink); color: var(--ink); }
+.btn-outline:hover { background: var(--ink); color: var(--white); }
+
+/* hero right side content */
+.hero-label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.25em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  margin-bottom: 1rem; position: relative; z-index: 1;
+  animation: fadeUp 0.6s 0.15s ease both;
+}
+.hero-big-word {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 10vw, 9rem);
+  line-height: 0.9; color: var(--white);
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+.hero-big-word span {
+  display: block; font-family: 'DM Sans', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.3rem); font-weight: 300;
+  letter-spacing: 0.05em; color: rgba(255,255,255,0.55);
+  margin-top: 0.6rem; text-transform: none;
+}
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 3rem;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+.htag {
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.7);
+  border-radius: 2px; transition: all 0.2s;
+}
+.htag:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+.htag.red { border-color: var(--red); color: var(--red); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ─── SECTION BASE ─── */
+.sec { position: relative; }
+.sec-inner { max-width: 1200px; margin: 0 auto; padding: 5.5rem 4rem; }
+.sec-divider { border: none; border-top: 1px solid var(--border); margin: 0 4rem; }
+
+.eyebrow {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem;
+  display: flex; align-items: center; gap: 0.7rem;
+}
+.eyebrow::before { content: ''; display: block; width: 28px; height: 1.5px; background: var(--mid); }
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.95; letter-spacing: 0.03em;
+  color: var(--ink); margin-bottom: 3rem;
+}
+h2 em { color: var(--red); font-style: normal; }
+
+/* ─── ABOUT ─── */
+#about { background: var(--off); border-bottom: 1px solid var(--border); }
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+.about-body p {
+  font-size: 1rem; color: var(--ink2); line-height: 1.85;
+  margin-bottom: 1.2rem;
+}
+.about-body p strong { color: var(--ink); font-weight: 600; }
+.info-stack { display: flex; flex-direction: column; gap: 0; }
+.info-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+.info-row:first-child { border-top: 1px solid var(--border); }
+.info-key {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.info-val { font-size: 0.9rem; color: var(--ink2); text-align: right; }
+.info-val a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ─── SKILLS ─── */
+#skills { background: var(--white); border-bottom: 1px solid var(--border); }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; border: 1px solid var(--border); }
+.sk-card {
+  background: var(--white); padding: 2rem;
+  border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+  position: relative; overflow: hidden;
+}
+.sk-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; width: 3px; height: 0;
+  background: var(--ink); transition: height 0.3s ease;
+}
+.sk-card:hover::before { height: 100%; }
+.sk-card:hover { background: var(--off); }
+.sk-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem; color: var(--light); line-height: 1;
+  margin-bottom: 1rem; transition: color 0.2s;
+}
+.sk-card:hover .sk-num { color: var(--mid); }
+.sk-title {
+  font-size: 0.95rem; font-weight: 700; color: var(--ink);
+  margin-bottom: 1rem; letter-spacing: -0.01em;
+}
+.sk-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sk-tag {
+  font-size: 0.72rem; font-weight: 500; padding: 0.3rem 0.7rem;
+  background: var(--light); color: var(--ink2); border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+/* ─── EXPERIENCE ─── */
+#experience { background: var(--off); border-bottom: 1px solid var(--border); }
+.exp-list { display: flex; flex-direction: column; gap: 0; }
+.exp-item {
+  display: grid; grid-template-columns: 200px 1fr;
+  gap: 3rem; padding: 3rem 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: background 0.2s;
+}
+.exp-item:first-child { border-top: 1px solid var(--border); }
+.exp-item::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: transparent; transition: background 0.2s;
+}
+.exp-item:hover::before { background: var(--red); }
+.exp-meta { }
+.exp-period {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+}
+.exp-company {
+  font-size: 0.88rem; font-weight: 600; color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.exp-badge {
+  display: inline-block; font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.65rem; border-radius: 2px;
+  background: var(--light); color: var(--muted);
+}
+.exp-badge.live { background: #e8f8ed; color: #1e7e34; }
+.exp-role {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: 0.04em; color: var(--ink);
+  line-height: 1.05; margin-bottom: 1.2rem;
+}
+.exp-bullets {
+  list-style: none; display: flex; flex-direction: column; gap: 0.55rem;
+}
+.exp-bullets li {
+  font-size: 0.9rem; color: var(--ink2); line-height: 1.6;
+  padding-left: 1.2rem; position: relative;
+}
+.exp-bullets li::before {
+  content: '→'; position: absolute; left: 0; color: var(--mid);
+  font-size: 0.75rem; top: 0.2rem;
+}
+.exp-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+.exp-chip {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border); color: var(--ink2); border-radius: 2px;
+}
+
+/* ─── PROJECTS ─── */
+#projects { background: var(--ink); border-bottom: 2px solid var(--ink); }
+#projects h2 { color: var(--white); }
+#projects h2 em { color: var(--red); }
+#projects .eyebrow { color: rgba(255,255,255,0.3); }
+#projects .eyebrow::before { background: rgba(255,255,255,0.15); }
+.proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); }
+.proj-card {
+  background: var(--ink); padding: 2.5rem;
+  transition: background 0.2s; cursor: default;
+  display: flex; flex-direction: column;
+}
+.proj-card:hover { background: #1a1a1a; }
+.proj-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem; color: rgba(255,255,255,0.06);
+  line-height: 1; margin-bottom: 1.5rem;
+  transition: color 0.2s;
+}
+.proj-card:hover .proj-num { color: rgba(255,255,255,0.12); }
+.proj-year {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  margin-bottom: 0.8rem;
+}
+.proj-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--white); letter-spacing: 0.04em;
+  line-height: 1.1; margin-bottom: 1rem;
+}
+.proj-desc {
+  font-size: 0.88rem; color: rgba(255,255,255,0.5);
+  line-height: 1.7; flex: 1; margin-bottom: 1.5rem;
+}
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+.proj-tag {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 0.3rem 0.75rem;
+  border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.5);
+  border-radius: 2px;
+}
+
+/* ─── EDUCATION ─── */
+#education { background: var(--white); border-bottom: 1px solid var(--border); }
+.edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.edu-card {
+  background: var(--white); padding: 2.5rem;
+  transition: background 0.2s; position: relative; overflow: hidden;
+}
+.edu-card:hover { background: var(--off); }
+.edu-period {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 1rem;
+}
+.edu-degree {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  color: var(--ink); letter-spacing: 0.04em; line-height: 1.15;
+  margin-bottom: 0.5rem;
+}
+.edu-school { font-size: 0.88rem; font-weight: 600; color: var(--ink2); margin-bottom: 0.5rem; }
+.edu-note { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.edu-tag {
+  display: inline-block; margin-top: 1rem;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
+  text-transform: uppercase; padding: 0.3rem 0.7rem;
+  background: var(--ink); color: var(--white); border-radius: 2px;
+}
+.edu-tag.green { background: #1e7e34; }
+
+/* ─── CONTACT ─── */
+#contact { background: var(--off); }
+.contact-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.contact-left h2 { margin-bottom: 1rem; }
+.contact-left p { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 380px; }
+.contact-links { display: flex; flex-direction: column; gap: 0; }
+.clink {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none; color: var(--ink);
+  font-size: 1rem; font-weight: 600;
+  transition: all 0.2s;
+  position: relative;
+}
+.clink:first-child { border-top: 1px solid var(--border); }
+.clink::after {
+  content: '↗';
+  font-size: 1rem; color: var(--mid);
+  transition: all 0.2s;
+}
+.clink:hover { color: var(--red); }
+.clink:hover::after { color: var(--red); transform: translate(3px, -3px); }
+.clink-sub {
+  font-size: 0.75rem; font-weight: 400; color: var(--muted); margin-top: 0.15rem;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 4rem;
+}
+footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 0.05em; }
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.5);
+}
+.back-top {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  text-decoration: none; transition: color 0.2s;
+}
+.back-top:hover { color: var(--white); }
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.5rem; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-left { border-right: none; border-bottom: 2px solid var(--ink); padding: 4rem 1.5rem; }
+  .hero-right { padding: 3rem 1.5rem; }
+  .hero-name { font-size: clamp(3.5rem, 14vw, 6rem); }
+  .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+  .proj-grid, .edu-grid { grid-template-columns: 1fr; }
+  .sec-inner { padding: 4rem 1.5rem; }
+  .sec-divider { margin: 0 1.5rem; }
+  footer { padding: 1.5rem; flex-wrap: wrap; gap: 1rem; }
+}
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">TSN</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Available for hire · Bangkok, Thailand</div>
+    <h1 class="hero-name">
+      Thant<br>
+      Sin <span>Nyan</span>
+    </h1>
+    <div class="hero-role-block">
+      <p>Data &amp; Backend Intern with a background in Data Science, Web Development, and Web3. Turning raw data into decisions that matter.</p>
+    </div>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn btn-dark">Get in Touch</a>
+      <a href="#experience" class="btn btn-outline">See My Work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-label">What I do</div>
+    <div class="hero-big-word">
+      Data<br>Analyst
+      <span>+ Backend Developer + Web3 Founder</span>
+    </div>
+    <div class="hero-tags">
+      <span class="htag red">Open to Work</span>
+      <span class="htag">Python</span>
+      <span class="htag">SQL</span>
+      <span class="htag">Looker Studio</span>
+      <span class="htag">Data Warehousing</span>
+      <span class="htag">Web3</span>
+      <span class="htag">Project Mgmt</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <div class="eyebrow">About Me</div>
+        <h2>A builder who<br><em>loves data</em></h2>
+        <p>I'm an IT student at <strong>Assumption University of Thailand</strong>, specialising in Data Science and Data Analysis with a minor in IT Project Management. My journey started in Myanmar — high school, a British Council English certificate, then Web Development at KMD College before moving to Bangkok.</p>
+        <p>Currently interning as a <strong>Data Analyst &amp; Backend Intern</strong> at Asia Greatest Sky Co., Ltd., where I collect and analyse data, support backend systems, and help build data warehouse architectures (Bronze, Silver, Gold).</p>
+        <p>Alongside my studies I've spent over <strong>3 years</strong> as a Web3 Co-Founder and Operations Lead — managing communities, forging DAO partnerships, and driving growth in fast-moving crypto environments.</p>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="info-stack">
+          <div class="info-row">
+            <span class="info-key">Location</span>
+            <span class="info-val">Bangkok, Thailand</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Status</span>
+            <span class="info-val">Open to Work</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">University</span>
+            <span class="info-val">Assumption University</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Degree</span>
+            <span class="info-val">BSc Information Technology</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Languages</span>
+            <span class="info-val">English · Burmese · Thai (basic)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-key">LinkedIn</span>
+            <span class="info-val"><a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6" target="_blank">thant-sin-nyan</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="sec-inner">
+    <div class="eyebrow reveal">Skills &amp; Tools</div>
+    <h2 class="reveal">Things I'm<br><em>good at</em></h2>
+    <div class="skills-grid">
+      <div class="sk-card reveal">
+        <div class="sk-num">01</div>
+        <div class="sk-title">Data Analysis &amp; Visualisation</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Looker Studio</span>
+          <span class="sk-tag">Excel</span>
+          <span class="sk-tag">Google Sheets</span>
+          <span class="sk-tag">SQL</span>
+          <span class="sk-tag">Python</span>
+          <span class="sk-tag">Tableau</span>
+        </div>
+      </div>
+      <div class="sk-card reveal reveal-delay-1">
+        <div class="sk-num">02</div>
+        <div class="sk-title">Backend &amp; Database</div>
+        <div class="sk-tags">
+          <span class="sk-tag">C#</span>
+          <span class="sk-tag">Java</span>
+          <span class="sk-tag">Data Warehousing</span>
+          <span class="sk-tag">Bronze/Silver/Gold</span>
+          <span class="sk-tag">DB Management</span>
+        </div>
+      </div>
+      <div class="sk-card reveal reveal-delay-2">
+        <div class="sk-num">03</div>
+        <div class="sk-title">Web &amp; Full-Stack Basics</div>
+        <div class="sk-tags">
+          <span class="sk-tag">HTML</span>
+          <span class="sk-tag">CSS</span>
+          <span class="sk-tag">JavaScript</span>
+          <span class="sk-tag">Web Dev</span>
+          <span class="sk-tag">System Design</span>
+        </div>
+      </div>
+      <div class="sk-card reveal">
+        <div class="sk-num">04</div>
+        <div class="sk-title">Web3 &amp; Community</div>
+        <div class="sk-tags">
+          <span class="sk-tag">DAO Operations</span>
+          <span class="sk-tag">Discord</span>
+          <span class="sk-tag">Telegram</span>
+          <span class="sk-tag">NFT Projects</span>
+          <span class="sk-tag">Community Growth</span>
+        </div>
+      </div>
+      <div class="sk-card reveal reveal-delay-1">
+        <div class="sk-num">05</div>
+        <div class="sk-title">Project Management</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Notion</span>
+          <span class="sk-tag">Trello</span>
+          <span class="sk-tag">Team Leadership</span>
+          <span class="sk-tag">Research</span>
+          <span class="sk-tag">Coordination</span>
+        </div>
+      </div>
+      <div class="sk-card reveal reveal-delay-2">
+        <div class="sk-num">06</div>
+        <div class="sk-title">Soft Skills</div>
+        <div class="sk-tags">
+          <span class="sk-tag">Communication</span>
+          <span class="sk-tag">Remote Work</span>
+          <span class="sk-tag">Cross-functional</span>
+          <span class="sk-tag">Problem Solving</span>
+          <span class="sk-tag">Adaptability</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sec-divider">
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience">
+  <div class="sec-inner">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="reveal">Where I've<br><em>worked</em></h2>
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-meta">
+          <div class="exp-period">Feb 2026 – Present</div>
+          <div class="exp-company">Asia Greatest Sky Co., Ltd.</div>
+          <span class="exp-badge live">● Active</span>
+        </div>
+        <div>
+          <div class="exp-role">Data Analyst &amp; Backend Intern</div>
+          <ul class="exp-bullets">
+            <li>Collected and analysed datasets to generate business insights for decision-making</li>
+            <li>Built dashboards and reports using Excel and SQL to track KPIs</li>
+            <li>Assisted in constructing a data warehouse with Bronze, Silver, and Gold architecture</li>
+            <li>Supported backend development and maintained the company website</li>
+            <li>Managed and organised databases for reporting and operations</li>
+          </ul>
+          <div class="exp-chips">
+            <span class="exp-chip">SQL</span>
+            <span class="exp-chip">Excel</span>
+            <span class="exp-chip">Data Warehousing</span>
+            <span class="exp-chip">Looker Studio</span>
+            <span class="exp-chip">Backend Dev</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal reveal-delay-1">
+        <div class="exp-meta">
+          <div class="exp-period">Jun 2023 – Present</div>
+          <div class="exp-company">Private Web3 Startup</div>
+          <span class="exp-badge">Freelance · Remote</span>
+        </div>
+        <div>
+          <div class="exp-role">Web3 Founder &amp; Operations Lead (DAO)</div>
+          <ul class="exp-bullets">
+            <li>Analysed community engagement data on Discord/Twitter to identify trends and drive growth</li>
+            <li>Built weekly Excel/Google Sheets reports to support team decision-making</li>
+            <li>Designed performance dashboards in Looker Studio</li>
+            <li>Coordinated collaborations and partnerships with other DAOs and crypto projects</li>
+            <li>Supported marketing campaigns and community growth strategies</li>
+          </ul>
+          <div class="exp-chips">
+            <span class="exp-chip">Web3</span>
+            <span class="exp-chip">DAO Ops</span>
+            <span class="exp-chip">Community Mgmt</span>
+            <span class="exp-chip">Data Analysis</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sec-inner">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="reveal">Academic<br><em>Projects</em></h2>
+    <div class="proj-grid">
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <div class="proj-year">2023</div>
+        <div class="proj-title">Senior Project 1 — Web Application</div>
+        <div class="proj-desc">Led a team of 4 as project lead. Responsible for research, UI design, system design, and coordination. Designed and deployed a full web-based application for public use.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Project Lead</span>
+          <span class="proj-tag">Web Dev</span>
+          <span class="proj-tag">UI Design</span>
+        </div>
+      </div>
+      <div class="proj-card reveal reveal-delay-1">
+        <div class="proj-num">02</div>
+        <div class="proj-year">2025 · In Progress</div>
+        <div class="proj-title">Senior Project 2 — Mobile Application</div>
+        <div class="proj-desc">Capstone project building a mobile application. Overseeing both technical implementation and project management, applying data and backend skills in a live product.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Mobile Dev</span>
+          <span class="proj-tag">Project Mgmt</span>
+          <span class="proj-tag">In Progress</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="sec" id="education">
+  <div class="sec-inner">
+    <div class="eyebrow reveal">Education &amp; Certifications</div>
+    <h2 class="reveal">Academic<br><em>Background</em></h2>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-period">Nov 2022 – Feb 2026</div>
+        <div class="edu-degree">Bachelor of IT — Informatics &amp; Data Science</div>
+        <div class="edu-school">Assumption University of Thailand</div>
+        <div class="edu-note">Minor in IT Project Management. Core modules: Java, SQL, Python, system design, data analytics.</div>
+        <span class="edu-tag">Degree</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-period">2025 (Ongoing)</div>
+        <div class="edu-degree">Google Data Analytics Professional Certificate</div>
+        <div class="edu-school">Coursera</div>
+        <div class="edu-note">Data cleaning, analysis, and visualisation using Excel, SQL, and Tableau for real-world business decisions.</div>
+        <span class="edu-tag green">Certificate</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-2">
+        <div class="edu-period">Issued Mar 2026</div>
+        <div class="edu-degree">Foundations: Data, Data, Everywhere</div>
+        <div class="edu-school">Google · Coursera · Credential: OCUPM6DYW7RJ</div>
+        <div class="edu-note">First course in the Google Data Analytics Certificate program.</div>
+        <span class="edu-tag green">Verified</span>
+      </div>
+      <div class="edu-card reveal reveal-delay-3">
+        <div class="edu-period">Issued Apr 2021</div>
+        <div class="edu-degree">English Language Proficiency Certificate</div>
+        <div class="edu-school">British Council · Myanmar</div>
+        <div class="edu-note">Certified English proficiency level. Foundation for academic and professional communication.</div>
+        <span class="edu-tag">Certificate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="sec-inner">
+    <div class="contact-inner">
+      <div class="contact-left reveal">
+        <div class="eyebrow">Get in Touch</div>
+        <h2>Let's work<br><em>together</em></h2>
+        <p>Open to Data Analyst, Project Management, and Web3 roles. Based in Bangkok — remote-friendly worldwide.</p>
+      </div>
+      <div class="contact-links reveal reveal-delay-2">
+        <a href="mailto:thantsin.nyan@email.com" class="clink">
+          <div>
+            Email me
+            <div class="clink-sub">thantsin.nyan@email.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6" target="_blank" class="clink">
+          <div>
+            LinkedIn
+            <div class="clink-sub">thant-sin-nyan-646a781b6</div>
+          </div>
+        </a>
+        <a href="https://twitter.com/dxnyanweb3" target="_blank" class="clink">
+          <div>
+            Twitter / 𝕏
+            <div class="clink-sub">@dxnyanweb3</div>
+          </div>
+        </a>
+        <a href="https://t.me/manfeelshaven" target="_blank" class="clink">
+          <div>
+            Telegram
+            <div class="clink-sub">@manfeelshaven</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">TSN</span>
+  <span>© 2026 Thant Sin Nyan · Bangkok, Thailand</span>
+  <a href="#hero" class="back-top">↑ Back to top</a>
+</footer>
+
+<script>
+// Intersection observer for scroll reveals
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
