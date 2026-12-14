@@ -307,6 +307,8 @@ h2 em { color: var(--red); font-style: normal; }
   transition: background 0.2s; cursor: default;
   display: flex; flex-direction: column;
 }
+.proj-link { align-self: flex-start; margin-top: 1.5rem; color: var(--white); font-size: 0.9rem; font-weight: 700; text-underline-offset: 5px; text-decoration-color: var(--red); }
+.proj-link:hover, .proj-link:focus-visible { text-decoration-thickness: 3px; }
 .proj-card:hover { background: #1a1a1a; }
 .proj-num {
   font-family: 'Bebas Neue', sans-serif;
@@ -505,6 +507,7 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
         <h2>A builder who<br><em>loves data</em></h2>
         <p>I'm an IT student at <strong>Assumption University of Thailand</strong>, specialising in Data Science and Data Analysis with a minor in IT Project Management. My journey started in Myanmar — high school, a British Council English certificate, then Web Development at KMD College before moving to Bangkok.</p>
         <p>Currently interning as a <strong>Data Analyst &amp; Backend Intern</strong> at Asia Greatest Sky Co., Ltd., where I collect and analyse data, support backend systems, and help build data warehouse architectures (Bronze, Silver, Gold).</p>
+        <p>My work in project management and interface design includes <strong>AU Research</strong>, where I helped turn the steps of a university grant application into a workflow for faculty and departments.</p>
         <p>Alongside my studies I've spent over <strong>3 years</strong> as a Web3 Co-Founder and Operations Lead — managing communities, forging DAO partnerships, and driving growth in fast-moving crypto environments.</p>
       </div>
       <div class="reveal reveal-delay-2">
@@ -684,10 +687,34 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
 <section class="sec" id="projects">
   <div class="sec-inner">
     <div class="eyebrow reveal">Projects</div>
-    <h2 class="reveal">Academic<br><em>Projects</em></h2>
+    <h2 class="reveal">Selected<br><em>Projects</em></h2>
     <div class="proj-grid">
       <div class="proj-card reveal">
         <div class="proj-num">01</div>
+        <div class="proj-year">Personal Finance</div>
+        <div class="proj-title">SplitSafe</div>
+        <div class="proj-desc">SplitSafe helps groups keep track of shared expenses. Members can set a budget, log bills in different currencies, and see who owes whom before settling up.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Expense Sharing</span>
+          <span class="proj-tag">Group Budgets</span>
+          <span class="proj-tag">Multi-Currency</span>
+        </div>
+        <a class="proj-link" href="https://splitsafe.vercel.app/dashboard" target="_blank" rel="noopener noreferrer">Open SplitSafe dashboard ↗</a>
+      </div>
+      <div class="proj-card reveal reveal-delay-1">
+        <div class="proj-num">02</div>
+        <div class="proj-year">Assumption University · Senior Project 1</div>
+        <div class="proj-title">AU Research</div>
+        <div class="proj-desc">I worked with my brother throughout his senior project to design a research grant system for Assumption University. I helped manage the project, design the interface, and map how faculty members submit proposals to their departments for review.</div>
+        <div class="proj-tags">
+          <span class="proj-tag">Project Management</span>
+          <span class="proj-tag">UI Design</span>
+          <span class="proj-tag">Workflow Design</span>
+        </div>
+        <a class="proj-link" href="https://auresearch.vercel.app/" target="_blank" rel="noopener noreferrer">Visit AU Research ↗</a>
+      </div>
+      <div class="proj-card reveal">
+        <div class="proj-num">03</div>
         <div class="proj-year">2023</div>
         <div class="proj-title">Senior Project 1 — Web Application</div>
         <div class="proj-desc">Led a team of 4 as project lead. Responsible for research, UI design, system design, and coordination. Designed and deployed a full web-based application for public use.</div>
@@ -698,7 +725,7 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
         </div>
       </div>
       <div class="proj-card reveal reveal-delay-1">
-        <div class="proj-num">02</div>
+        <div class="proj-num">04</div>
         <div class="proj-year">2025 · In Progress</div>
         <div class="proj-title">Senior Project 2 — Mobile Application</div>
         <div class="proj-desc">Capstone project building a mobile application. Overseeing both technical implementation and project management, applying data and backend skills in a live product.</div>
