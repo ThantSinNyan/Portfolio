@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Thant Sin Nyan — Data Analyst & Developer</title>
+<title>Thant Sin Nyan — IT Graduate | Data Engineering, Analytics &amp; AI Automation</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet"/>
 <style>
 :root {
@@ -447,6 +447,42 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
   .skills-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
 }
+
+html { scroll-padding-top: 5rem; }
+:focus-visible { outline: 3px solid #f25540; outline-offset: 5px; }
+.hero-role-block p { color: var(--ink); font-weight: 700; }
+.proj-grid { align-items: start; background: var(--ink); }
+.proj-card { width: 100%; min-width: 0; border-top: 1px solid #444; }
+.proj-card:first-child { grid-column: 1/-1; background: #191919; border-top: 3px solid var(--red); }
+.overview { display: grid; align-items: center; gap: 2rem; }
+.proj-card:first-child .overview { grid-template-columns: 1fr 230px; gap: 8%; }
+.proj-card:first-child h3 { font-size: clamp(2.3rem,5vw,4.6rem); }
+.proj-year { color: #ff8071; }
+.proj-desc, details p, .flow { color: #ccc; font-size: 1rem; line-height: 1.65; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.actions small { width: 100%; color: #ccc; }
+.actions a { margin: 0; padding-block: .35rem; }
+.proj-card img { display: block; width: 100%; height: auto; max-width: 310px; margin: auto; border-radius: 18px; }
+details { color: white; margin-top: 1.6rem; border-top: 1px solid #484848; }
+summary { cursor: pointer; padding: 1rem 0; font-weight: 700; }
+summary span { color: #bbb; }
+summary::marker, .flow li::marker { color: #ff7668; }
+details p { margin: .6rem 0 1rem; }
+details h4 { margin-top: 1rem; font-size: 1.15rem; }
+.screens { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; margin: 2rem auto; max-width: 760px; }
+.flow { margin: 1rem 0; list-style-position: inside; }
+.flow li { padding: .65rem 1rem; border-left: 2px solid var(--red); background: #252525; margin-bottom: 3px; }
+.reveal:focus-within { opacity: 1; transform: none; }
+@media(max-width:700px) {
+ .proj-card { padding: 1.5rem 1rem; }
+ .proj-card:first-child .overview, .screens { grid-template-columns: 1fr; gap: 1.5rem; }
+ .proj-card img { max-width: 260px; }
+ .hero-ctas { flex-wrap: wrap; }
+}
+@media(prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto; }
+ .reveal { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -473,18 +509,18 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
       Sin <span>Nyan</span>
     </h1>
     <div class="hero-role-block">
-      <p>Data &amp; Backend Intern with a background in Data Science, Web Development, and Web3. Turning raw data into decisions that matter.</p>
+      <p>IT Graduate | Data Engineering, Analytics &amp; AI Automation</p>
     </div>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-dark">Get in Touch</a>
-      <a href="#experience" class="btn btn-outline">See My Work</a>
+      <a href="#projects" class="btn btn-outline">See My Work</a>
     </div>
   </div>
   <div class="hero-right">
     <div class="hero-label">What I do</div>
     <div class="hero-big-word">
       Data<br>Analyst
-      <span>+ Backend Developer + Web3 Founder</span>
+      <span>+ Data Engineering + AI Automation</span>
     </div>
     <div class="hero-tags">
       <span class="htag red">Open to Work</span>
@@ -492,7 +528,7 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
       <span class="htag">SQL</span>
       <span class="htag">Looker Studio</span>
       <span class="htag">Data Warehousing</span>
-      <span class="htag">Web3</span>
+      <span class="htag">n8n</span>
       <span class="htag">Project Mgmt</span>
     </div>
   </div>
@@ -505,10 +541,9 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
       <div class="about-body reveal">
         <div class="eyebrow">About Me</div>
         <h2>A builder who<br><em>loves data</em></h2>
-        <p>I'm an IT student at <strong>Assumption University of Thailand</strong>, specialising in Data Science and Data Analysis with a minor in IT Project Management. My journey started in Myanmar — high school, a British Council English certificate, then Web Development at KMD College before moving to Bangkok.</p>
-        <p>Currently interning as a <strong>Data Analyst &amp; Backend Intern</strong> at Asia Greatest Sky Co., Ltd., where I collect and analyse data, support backend systems, and help build data warehouse architectures (Bronze, Silver, Gold).</p>
-        <p>My work in project management and interface design includes <strong>AU Research</strong>, where I helped turn the steps of a university grant application into a workflow for faculty and departments.</p>
-        <p>Alongside my studies I've spent over <strong>3 years</strong> as a Web3 Co-Founder and Operations Lead — managing communities, forging DAO partnerships, and driving growth in fast-moving crypto environments.</p>
+        <p>I'm based in Bangkok and graduated from <strong>Assumption University of Thailand</strong> with a degree in Information Technology and a concentration in Informatics and Data Science.</p>
+        <p>I'm currently a <strong>Data Analyst &amp; Backend Intern</strong> at Asia Greatest Sky (AGS). I work with SQL and MySQL to prepare warehouse data and automate recurring reports.</p>
+        <p>I also build tools that help people make sense of everyday spending, from reading Thai payment slips to splitting dinner bills with friends.</p>
       </div>
       <div class="reveal reveal-delay-2">
         <div class="info-stack">
@@ -534,7 +569,7 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
           </div>
           <div class="info-row">
             <span class="info-key">LinkedIn</span>
-            <span class="info-val"><a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6" target="_blank">thant-sin-nyan</a></span>
+            <span class="info-val"><a href="https://www.linkedin.com/in/thant-sin-nyan" target="_blank">thant-sin-nyan</a></span>
           </div>
         </div>
       </div>
@@ -639,25 +674,24 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
         <div>
           <div class="exp-role">Data Analyst &amp; Backend Intern</div>
           <ul class="exp-bullets">
-            <li>Collected and analysed datasets to generate business insights for decision-making</li>
-            <li>Built dashboards and reports using Excel and SQL to track KPIs</li>
-            <li>Assisted in constructing a data warehouse with Bronze, Silver, and Gold architecture</li>
-            <li>Supported backend development and maintained the company website</li>
-            <li>Managed and organised databases for reporting and operations</li>
+            <li>Write SQL queries in MySQL to prepare and validate data across the Bronze, Silver, and Gold warehouse layers.</li>
+            <li>Build KPI reports and dashboards with SQL and Excel to track business performance.</li>
+            <li>Built an n8n workflow that sends recurring reports by email.</li>
           </ul>
           <div class="exp-chips">
             <span class="exp-chip">SQL</span>
             <span class="exp-chip">Excel</span>
             <span class="exp-chip">Data Warehousing</span>
             <span class="exp-chip">Looker Studio</span>
-            <span class="exp-chip">Backend Dev</span>
+            <span class="exp-chip">MySQL</span>
+            <span class="exp-chip">n8n</span>
           </div>
         </div>
       </div>
 
       <div class="exp-item reveal reveal-delay-1">
         <div class="exp-meta">
-          <div class="exp-period">Jun 2023 – Present</div>
+          <div class="exp-period">2023 – Present</div>
           <div class="exp-company">Private Web3 Startup</div>
           <span class="exp-badge">Freelance · Remote</span>
         </div>
@@ -687,54 +721,76 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
 <section class="sec" id="projects">
   <div class="sec-inner">
     <div class="eyebrow reveal">Projects</div>
-    <h2 class="reveal">Selected<br><em>Projects</em></h2>
+    <h2 class="reveal">Selected <br><em>Projects</em></h2>
     <div class="proj-grid">
-      <div class="proj-card reveal">
-        <div class="proj-num">01</div>
-        <div class="proj-year">Personal Finance</div>
-        <div class="proj-title">SplitSafe</div>
-        <div class="proj-desc">SplitSafe helps groups keep track of shared expenses. Members can set a budget, log bills in different currencies, and see who owes whom before settling up.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Expense Sharing</span>
-          <span class="proj-tag">Group Budgets</span>
-          <span class="proj-tag">Multi-Currency</span>
+      <article class="proj-card">
+        <div class="overview">
+          <div>
+            <div class="proj-year">01 &nbsp; / &nbsp; Featured · Personal finance</div>
+            <h3 class="proj-title">FinSud | Thai-first AI personal finance</h3>
+            <p class="proj-desc">FinSud turns Thai bank slips, PromptPay receipts, and QR payment confirmations into spending records. It combines AI-assisted expense entry with a dashboard that shows how much the user has left to spend until payday.</p>
+            <div class="actions"><a class="proj-link" href="https://finsud.vercel.app/" target="_blank" rel="noopener noreferrer">Try FinSud</a><a class="proj-link" href="https://finsud.vercel.app/home" target="_blank" rel="noopener noreferrer">Demo sign-in</a><small>Select “Try demo account” at sign-in.</small></div>
+          </div>
+          <img src="assets/today.jpg" width="412" height="860" loading="lazy" alt="Money Today demo showing safe spending until payday and category budgets">
         </div>
-        <a class="proj-link" href="https://splitsafe.vercel.app/dashboard" target="_blank" rel="noopener noreferrer">Open SplitSafe dashboard ↗</a>
-      </div>
-      <div class="proj-card reveal reveal-delay-1">
-        <div class="proj-num">02</div>
-        <div class="proj-year">Assumption University · Senior Project 1</div>
-        <div class="proj-title">AU Research</div>
-        <div class="proj-desc">I worked with my brother throughout his senior project to design a research grant system for Assumption University. I helped manage the project, design the interface, and map how faculty members submit proposals to their departments for review.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Project Management</span>
-          <span class="proj-tag">UI Design</span>
-          <span class="proj-tag">Workflow Design</span>
+        <details>
+          <summary>Case study <span>· FinSud</span></summary>
+
+          <p>Spending is easy to lose track of when payment records are scattered across screenshots and chat messages. FinSud brings them together without a bank login. It tracks spending and does not process payments.</p>
+          <h4>Money Today</h4>
+          <p>The demo shows ฿31,050 safe to spend over 14 days, or about ฿2,218 a day until payday. Month-to-date category budgets and recent slips show where the money went.</p>
+          <div class="screens">
+            <div><img src="assets/entry.jpg" width="412" height="860" loading="lazy" alt="Demo expense entry with slip upload, manual entry and chat"><h4>Expense entry</h4><p>Upload a slip for AI to draft a transaction, type an expense manually, or describe it to FinSud. Review the draft and correct any details before confirming.</p></div>
+            <div><img src="assets/map.jpg" width="412" height="860" loading="lazy" alt="Money Map demo with 14 days of spending and category totals"><h4>Money Map</h4><p>Compare spending over the past 14 days, see totals by category, and check how upcoming fixed costs affect the remaining budget.</p></div>
+          </div>
+          <h4>Fixed Cost Guard</h4>
+          <p>Upcoming subscriptions appear alongside separate estimates for electricity and water. A utility bill counts as spending only when the actual slip is recorded.</p>
+          <h4>My contribution</h4>
+          <p>I built Money Today and Money Map in Next.js and implemented slip extraction with Gemini in a Supabase Edge Function. Supabase handles authentication, private slip storage, and PostgreSQL records.</p>
+        </details>
+      </article>
+      <article class="proj-card">
+        <div class="overview">
+          <div>
+            <div class="proj-year">02 &nbsp; / &nbsp; Team university project</div>
+            <h3 class="proj-title">AU Research | Research Grant Management System</h3>
+            <p class="proj-desc">A team university project that brings research grant applications, supporting documents, reviewer decisions, and payment status into one portal. It supports paper presentation grants and publication fee and reward claims.</p>
+            <div class="actions"><a class="proj-link" href="https://auresearch.vercel.app/" target="_blank" rel="noopener noreferrer">View portal</a></div>
+          </div>
+
         </div>
-        <a class="proj-link" href="https://auresearch.vercel.app/" target="_blank" rel="noopener noreferrer">Visit AU Research ↗</a>
-      </div>
-      <div class="proj-card reveal">
-        <div class="proj-num">03</div>
-        <div class="proj-year">2023</div>
-        <div class="proj-title">Senior Project 1 — Web Application</div>
-        <div class="proj-desc">Led a team of 4 as project lead. Responsible for research, UI design, system design, and coordination. Designed and deployed a full web-based application for public use.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Project Lead</span>
-          <span class="proj-tag">Web Dev</span>
-          <span class="proj-tag">UI Design</span>
+        <details>
+          <summary>Case study <span>· AU Research</span></summary>
+
+          <h4>From application to payment</h4>
+          <ol class="flow"><li>Draft and upload documents</li><li>Submit to the department</li><li>Review the application</li><li>Revise and resubmit if requested</li><li>Track payment after approval</li></ol>
+          <p>Researchers see their applications, feedback, and payment status. Reviewers see the records assigned to their role and can request revisions or record a decision.</p>
+          <p>I supported project management, interface design, and the submission workflow for this Assumption University team project.</p>
+          <p>The React portal runs on Vercel with Supabase and PostgreSQL. A read-only Gemini assistant answers application questions without changing records.</p>
+        </details>
+      </article>
+      <article class="proj-card">
+        <div class="overview">
+          <div>
+            <div class="proj-year">03 &nbsp; / &nbsp; ETHGlobal · Group finance</div>
+            <h3 class="proj-title">SplitSafe | AI-assisted group expense tracker</h3>
+            <p class="proj-desc">SplitSafe helps groups record shared expenses, scan receipts, see who owes what, and ask an AI assistant about spending and unpaid balances.</p>
+            <div class="actions"><a class="proj-link" href="https://splitsafe.vercel.app/" target="_blank" rel="noopener noreferrer">Try SplitSafe</a><a class="proj-link" href="https://ethglobal.com/showcase/splitsafe-j05j3" target="_blank" rel="noopener noreferrer">Watch hackathon demo</a><a class="proj-link" href="https://github.com/ThantSinNyan/splitsafe" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          </div>
+
         </div>
-      </div>
-      <div class="proj-card reveal reveal-delay-1">
-        <div class="proj-num">04</div>
-        <div class="proj-year">2025 · In Progress</div>
-        <div class="proj-title">Senior Project 2 — Mobile Application</div>
-        <div class="proj-desc">Capstone project building a mobile application. Overseeing both technical implementation and project management, applying data and backend skills in a live product.</div>
-        <div class="proj-tags">
-          <span class="proj-tag">Mobile Dev</span>
-          <span class="proj-tag">Project Mgmt</span>
-          <span class="proj-tag">In Progress</span>
-        </div>
-      </div>
+        <details>
+          <summary>Case study <span>· SplitSafe</span></summary>
+
+          <p>Create a private group and invite members. Scan a receipt or add an expense manually. Check the merchant, amount, and payer, then choose who shares the bill before saving.</p>
+          <div class="screens">
+            <div><img src="assets/receipt.jpg" width="412" height="860" loading="lazy" alt="Simulated receipt scan for a $120 dinner"><h4>Receipt review</h4><p>Simulated scan result for a demo dinner bill.</p></div>
+            <div><img src="assets/balances.jpg" width="412" height="860" loading="lazy" alt="Guest account showing unpaid balances and testnet settlement"><h4>Balances</h4><p>Check who owes whom. The dUSDC settlement demo uses testnet tokens with no real value.</p></div>
+          </div>
+          <h4>My contribution</h4>
+          <p>I helped structure relational data in PostgreSQL-backed Supabase and integrate the Gemini API into the Next.js app.</p>
+        </details>
+      </article>
     </div>
   </div>
 </section>
@@ -746,25 +802,25 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
     <h2 class="reveal">Academic<br><em>Background</em></h2>
     <div class="edu-grid">
       <div class="edu-card reveal">
-        <div class="edu-period">Nov 2022 – Feb 2026</div>
+        <div class="edu-period">Nov 2021 – Feb 2026</div>
         <div class="edu-degree">Bachelor of IT — Informatics &amp; Data Science</div>
         <div class="edu-school">Assumption University of Thailand</div>
         <div class="edu-note">Minor in IT Project Management. Core modules: Java, SQL, Python, system design, data analytics.</div>
         <span class="edu-tag">Degree</span>
       </div>
       <div class="edu-card reveal reveal-delay-1">
-        <div class="edu-period">2025 (Ongoing)</div>
+        <div class="edu-period">2025 · Coursework</div>
         <div class="edu-degree">Google Data Analytics Professional Certificate</div>
         <div class="edu-school">Coursera</div>
         <div class="edu-note">Data cleaning, analysis, and visualisation using Excel, SQL, and Tableau for real-world business decisions.</div>
-        <span class="edu-tag green">Certificate</span>
+        <span class="edu-tag green">Coursework</span>
       </div>
       <div class="edu-card reveal reveal-delay-2">
         <div class="edu-period">Issued Mar 2026</div>
         <div class="edu-degree">Foundations: Data, Data, Everywhere</div>
         <div class="edu-school">Google · Coursera · Credential: OCUPM6DYW7RJ</div>
         <div class="edu-note">First course in the Google Data Analytics Certificate program.</div>
-        <span class="edu-tag green">Verified</span>
+        <span class="edu-tag green">Course certificate</span>
       </div>
       <div class="edu-card reveal reveal-delay-3">
         <div class="edu-period">Issued Apr 2021</div>
@@ -784,25 +840,25 @@ footer span { font-size: 0.78rem; color: rgba(255,255,255,0.3); letter-spacing: 
       <div class="contact-left reveal">
         <div class="eyebrow">Get in Touch</div>
         <h2>Let's work<br><em>together</em></h2>
-        <p>Open to Data Analyst, Project Management, and Web3 roles. Based in Bangkok — remote-friendly worldwide.</p>
+        <p>Open to data engineering, analytics, and AI automation roles. Based in Bangkok — remote-friendly worldwide.</p>
       </div>
       <div class="contact-links reveal reveal-delay-2">
-        <a href="mailto:thantsin.nyan@email.com" class="clink">
+        <a href="mailto:thantsinnyan@gmail.com" class="clink">
           <div>
             Email me
-            <div class="clink-sub">thantsin.nyan@email.com</div>
+            <div class="clink-sub">thantsinnyan@gmail.com</div>
           </div>
         </a>
-        <a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6" target="_blank" class="clink">
+        <a href="https://www.linkedin.com/in/thant-sin-nyan" target="_blank" class="clink">
           <div>
             LinkedIn
-            <div class="clink-sub">thant-sin-nyan-646a781b6</div>
+            <div class="clink-sub">thant-sin-nyan</div>
           </div>
         </a>
-        <a href="https://twitter.com/dxnyanweb3" target="_blank" class="clink">
+        <a href="https://github.com/ThantSinNyan" target="_blank" class="clink">
           <div>
-            Twitter / 𝕏
-            <div class="clink-sub">@dxnyanweb3</div>
+            GitHub
+            <div class="clink-sub">@ThantSinNyan</div>
           </div>
         </a>
         <a href="https://t.me/manfeelshaven" target="_blank" class="clink">
