@@ -1,120 +1,1496 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thant Sin Nyan | Data Analytics, AI Automation &amp; Backend Development</title>
-<meta name="description" content="Bangkok-based IT graduate Thant Sin Nyan builds reporting pipelines and backend applications. Explore AGS business intelligence, FinSud, AU Research and SplitSafe.">
-<link rel="canonical" href="https://thantsinnyan.vercel.app/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://thantsinnyan.vercel.app/">
-<meta property="og:title" content="Thant Sin Nyan | Data, AI &amp; Backend Portfolio">
-<meta property="og:description" content="Explore my reporting automation at AGS and three applications for personal finance, research grants and shared expenses.">
-<meta property="og:image" content="https://thantsinnyan.vercel.app/assets/preview.png">
-<meta property="og:image:alt" content="Thant Sin Nyan — Data Analytics, AI Automation and Backend Development">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="mark.svg">
-<link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<a class="skip" href="#hero">Skip to content</a>
-<header><nav aria-label="Main">
-<a class="brand" href="#hero"><img alt="" src="mark.svg" width="33" height="33">Thant Sin Nyan</a>
-<button aria-controls="menu" aria-expanded="false" hidden>Menu</button>
-<div id="menu"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
-</nav></header>
-<main id="hero">
-<section id="about">
-<div>
-<div class="status"><i></i> Available for work <span>·</span> Bangkok, Thailand</div>
-<h1>Thant Sin Nyan<span>.</span></h1>
-<p class="headline">Data Analytics <b>|</b> AI Automation <b class="mid">|</b> <br>Backend Development <b>|</b> Business Intelligence</p>
-<p>I'm an IT graduate from Assumption University of Thailand. At Asia Greatest Sky, I turn customer balance data into validated reports for management and the board.</p>
-<div class="actions"><a class="btn primary" download href="Thant-Sin-Nyan-Resume.pdf">Download Resume <span aria-hidden="true">↓</span></a><a class="btn" href="#projects">See My Work <span aria-hidden="true">↘</span></a></div>
-<div class="links"><a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6/">LinkedIn</a><a href="https://github.com/ThantSinNyan">GitHub</a><a href="mailto:thantsinnyan@gmail.com">Email</a></div>
-</div>
-<a class="art" href="#reporting"><img src="assets/layers.svg" width="490" height="435" alt="Three warehouse layers from raw data to reporting"><span>Explore the AGS reporting pipeline ↘</span></a>
-</section>
-<section id="experience">
-<div class="heading"><small>01 / Career</small><h2>Experience</h2></div>
-<article class="job"><div><strong>Asia Greatest Sky Co., Ltd.</strong><p>Bangkok · Feb 2026 – Present</p></div>
-<div><h3>Data Analyst &amp; Backend Intern</h3>
-<ul><li>Analyse real customer balances in MySQL and build KPI dashboards with SQL and Excel for the operations team.</li>
-<li>Prepare data across the Bronze, Silver and Gold warehouse layers. Use SQL and Python to clean records, validate balances and flag errors automatically.</li>
-<li>Built an n8n workflow using Python, SQL and ChatGPT to automate business reporting and email recurring summaries to management and the Board of Directors.</li></ul></div></article>
-<article class="job"><div><strong>Private Web3 startup</strong><p>June 2023 – September 2025<br>Part-time freelance during university</p></div><div><h3>Web3 Founder &amp; Operations Lead</h3><p>Tracked community engagement on Discord and Twitter, prepared weekly reports in Excel and Google Sheets, and built Looker Studio dashboards. Coordinated campaigns and partnerships with other DAOs.</p></div></article>
-</section>
-<section id="reporting">
-<small>Business intelligence / AGS case study</small>
-<h2>From customer balances to board reports</h2>
-<p>Management needs a clear view of outstanding balances. I connected warehouse preparation, automated checks and email delivery so the team can focus on exceptions.</p>
-<ol class="pipeline"><li>Data sources</li><li>SQL &amp; Python processing</li><li>Data validation</li><li>AI analysis</li><li>Automated email reports</li><li>Management decision-making</li></ol>
-<div class="example"><div>
-<table><caption>Fictional example · THB</caption><thead><tr><th>Account</th><th>Billed</th><th>Paid</th><th>Balance</th></tr></thead>
-<tbody><tr><td>A01</td><td>8,000</td><td>5,000</td><td>3,000</td></tr><tr><td>A02</td><td>4,500</td><td>4,500</td><td>0</td></tr><tr><td>A03</td><td>2,000</td><td>Missing</td><td>Review</td></tr></tbody></table></div>
-<div><strong>Sample management email</strong><p>Two validated accounts have ฿3,000 outstanding, all on A01. Please check A03’s missing payment before including it in the total.</p></div></div>
-<details><summary>How the example works</summary><p>Bronze holds source records. In Silver, SQL and Python standardise amounts and flag missing payments. Gold aggregates validated balances. A missing payment stays unresolved instead of becoming a zero.</p><p>ChatGPT drafts a summary from the checked totals. n8n sends the report by email. Management can then decide which accounts need follow-up. The records and email above illustrate the process using fictional data.</p></details>
-</section>
-<section id="projects"><div class="heading"><small>02 / Portfolio</small><h2>Selected Projects</h2></div>
-<article class="project">
-<div class="visual finance"><img src="assets/today.jpg" alt="FinSud demo showing Money Today, daily allowance and category budgets" loading="lazy" width="412" height="860"><img loading="lazy" src="assets/map.jpg" width="412" height="860" alt="Money Map spending trends and category totals"></div>
-<div><small>Live demo · Independent project</small><h3>FinSud</h3><strong>Thai-first AI personal finance</strong>
-<p>I independently built FinSud to turn Thai bank slips, PromptPay receipts and QR payment confirmations into spending records. Money Today estimates how much is safe to spend until payday.</p>
-<div class="tags">Next.js · TypeScript · Supabase · PostgreSQL · Gemini</div>
-<div class="links"><a href="https://finsud.vercel.app/">Try FinSud</a><a href="https://finsud.vercel.app/home">Demo sign-in</a></div>
-<p class="note">Select “Try demo account” at sign-in.</p></div>
-<details><summary>FinSud case study</summary>
-<div class="story"><div>
-<h4>Business problem</h4><p>Receipts scattered across chats and screenshots make it hard to see what remains after bills.</p>
-<h4>My solution and architecture</h4><p>I built the Next.js interface, Money Today and Money Map. I connected private Supabase Storage to a Supabase Edge Function that calls Gemini for slip extraction. Users check the transaction draft before confirming it. PostgreSQL stores the spending records.</p>
-<h4>Planning until payday</h4><p>Users can also enter expenses manually or describe them in chat. Money Today shows recent slips, month-to-date budgets, days until payday and a daily allowance. Money Map shows category totals, recent trends and how fixed costs affect the remaining budget.</p>
-<p>Fixed Cost Guard separates utility estimates from subscriptions. An estimated bill counts as spending once the actual slip is recorded. FinSud requires no bank login and processes no payments.</p>
-</div><img loading="lazy" width="412" height="860" alt="Demo expense entry by upload, manual entry or chat" src="assets/entry.jpg"></div></details>
-</article>
-<article class="project">
-<div class="visual au"><img loading="lazy" src="assets/portal.jpg" width="1360" height="920" alt="AU Research grant management portal sign-in screen"></div>
-<div><small>Live portal · University team project</small><h3>AU Research</h3><strong>Research Grant Management System</strong>
-<p>A shared portal for Assumption University researchers and reviewers to manage paper presentation grants, publication fees and reward claims.</p>
-<div class="tags">React · Supabase · PostgreSQL · Vercel · Gemini</div>
-<div class="links"><a href="https://auresearch.vercel.app/">View portal</a></div></div>
-<details><summary>AU Research case study</summary><h4>Business problem</h4><p>Researchers need to track documents, reviewer decisions and payment status across departments. Reviewers need access to the applications assigned to them.</p><h4>My contribution</h4><p>I helped manage my brother’s Senior Project 1, design the interface and map the process from faculty submission to departmental review. I worked on confirmation steps for reviewers returning or rejecting applications.</p>
-<ol class="pipeline"><li>Draft</li><li>Upload documents</li><li>Submit</li><li>Review</li><li>Revise if needed</li><li>Track payment</li></ol>
-<h4>System architecture</h4><p>Vercel serves the React portal and API functions. Supabase handles sign-in, document storage and role-based PostgreSQL access. Researchers see their own submissions and feedback. Reviewers see relevant records. A read-only Gemini assistant answers application questions.</p></details>
-</article>
-<article class="project">
-<div class="visual split"><img loading="lazy" width="412" height="860" alt="SplitSafe simulated receipt review for a demo dinner" src="assets/receipt.jpg"><img loading="lazy" width="412" height="860" alt="Guest account balances and dUSDC testnet settlement" src="assets/balances.jpg"></div>
-<div><small>Live hackathon demo · ETHGlobal</small><h3>SplitSafe</h3><strong>AI-assisted group expense tracker</strong><p>Groups can scan shared receipts, check who owes whom and ask an AI assistant about unpaid balances. dUSDC settlement is a testnet demonstration.</p>
-<div class="tags">Next.js · PostgreSQL · Supabase · Gemini API</div>
-<div class="links"><a href="https://splitsafe.vercel.app/">Try SplitSafe</a><a href="https://ethglobal.com/showcase/splitsafe-j05j3">Watch hackathon demo</a><a href="https://github.com/ThantSinNyan/splitsafe">GitHub</a></div></div>
-<details><summary>SplitSafe case study</summary><h4>Business problem and solution</h4><p>Shared receipts rarely show who paid or who still owes money. Create a group, invite members, then scan a receipt or enter a bill manually. Check the extracted amount, merchant, payer and participants before saving. The group can review balances together.</p>
-<h4>My contribution and architecture</h4><p>I helped structure group, member and expense relationships in Supabase PostgreSQL and integrate Gemini into the Next.js app. A server route sends receipt details to Gemini for extraction and returns a draft for review. The assistant answers questions about group spending.</p><p>The screenshots use a simulated scan result and guest balances. Settlement uses demo tokens with no real value on the 0G Galileo testnet.</p></details>
-</article></section>
-<section id="skills"><div class="heading"><small>03 / Skills</small><h2>Technical &amp; business skills</h2></div>
-<dl>
-<dt>Data Analytics</dt><dd>SQL, Python, Excel, Google Sheets, Looker Studio, Power BI</dd>
-<dt>Data Engineering</dt><dd>MySQL, PostgreSQL, Supabase, ETL/ELT, Data Warehousing</dd>
-<dt>AI &amp; Automation</dt><dd>n8n, ChatGPT, Gemini API, OCR, AI Prompting</dd>
-<dt>Software Development</dt><dd>Next.js, React, TypeScript, JavaScript, REST APIs, Git</dd>
-<dt>Business Skills</dt><dd>Business Analysis, Project Management, Stakeholder Communication, Problem-Solving</dd>
-</dl></section>
-<section id="education"><div class="heading"><small>04 / Education</small><h2>Education &amp; credentials</h2></div>
-<dl><dt>B.Sc. in Information Technology</dt><dd>Assumption University of Thailand · Graduated February 2026<br>Specialisation in Informatics and Data Science</dd>
-<dt>Google Data Analytics</dt><dd>Completed the course <a href="https://www.coursera.org/verify/OCUPM6DYW7RJ">Foundations: Data, Data, Everywhere</a> in March 2026. This credential covers the first course of the Professional Certificate programme.</dd>
-<dt>English Language Proficiency</dt><dd>British Council, Myanmar · April 2021</dd>
-<dt>Professional Development</dt><dd>AWS Certified AI Business Strategist · Exam preparation in progress</dd></dl></section>
-</main>
-<footer id="contact"><section><small>05 / Contact</small><h2>Get in touch</h2>
-<p>Based in Bangkok and open to roles in data analytics, data engineering, AI engineering, backend development and business analysis.</p>
-<a class="email" href="mailto:thantsinnyan@gmail.com">thantsinnyan@gmail.com</a>
-<div class="links"><a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6/">LinkedIn</a><a href="https://github.com/ThantSinNyan">GitHub</a><a href="https://t.me/manfeelshaven">Telegram</a><a download href="Thant-Sin-Nyan-Resume.pdf">Download Resume</a><a href="#hero">Back to top ↑</a></div></section></footer>
-<script>
-const button=document.querySelector('nav button'), menu=document.querySelector('#menu');
-button.hidden=false;
-function toggle(open){button.setAttribute('aria-expanded',String(open));menu.classList.toggle('open',open)}
-button.onclick=()=>toggle(!menu.classList.contains('open'));
-document.addEventListener('click',e=>{if(!button.contains(e.target))toggle(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){toggle(false);button.focus()}});
-document.addEventListener('focusin',e=>{if(!e.target.closest('nav'))toggle(false)});
-</script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thant Sin Nyan | Data Analyst, Business Intelligence &amp; AI Automation</title>
+    <meta
+      name="description"
+      content="Bangkok-based data analyst Thant Sin Nyan builds management dashboards, SQL and Python data workflows, and AI-assisted reporting. Explore interactive business intelligence demos and case studies."
+    />
+    <link rel="canonical" href="https://thantsinnyan.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thantsinnyan.vercel.app/" />
+    <meta
+      property="og:title"
+      content="Thant Sin Nyan | Data Analyst, Business Intelligence &amp; AI Automation"
+    />
+    <meta
+      property="og:description"
+      content="Explore my work in management reporting, sales analysis, customer follow-up and AI automation in Bangkok."
+    />
+    <meta property="og:image" content="https://thantsinnyan.vercel.app/assets/preview.png" />
+    <meta property="og:image:alt" content="Thant Sin Nyan, Data Analyst in Bangkok, Thailand" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f9fbff" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Thant Sin Nyan",
+        "url": "https://thantsinnyan.vercel.app/",
+        "jobTitle": "Data Analyst & Backend Developer",
+        "email": "thantsinnyan@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Bangkok", "addressCountry": "TH" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Assumption University of Thailand" },
+        "sameAs": [
+          "https://github.com/ThantSinNyan",
+          "https://www.linkedin.com/in/thant-sin-nyan-646a781b6/"
+        ]
+      }
+    </script>
+    <script type="module" src="assets/portfolio.js"></script>
+  </head>
+  <body id="hero">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="#hero">
+          <img alt="" src="mark.svg" width="36" height="36" />
+          Thant Sin Nyan
+        </a>
+        <button id="menu-toggle" aria-controls="menu" aria-expanded="false" hidden>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M3 6h18M3 12h18M3 18h18" />
+          </svg>
+          Menu
+        </button>
+        <div id="menu">
+          <a href="#about" aria-current="location">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#personal">Personal work</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#contact" class="mobile-contact">Contact Me</a>
+        </div>
+        <a class="btn contact" href="#contact">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6" />
+          </svg>
+          Contact Me
+        </a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="wrap" id="about" aria-labelledby="name">
+        <div>
+          <div class="status">
+            <i></i>
+            Available for work
+            <span></span>
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+            >
+              <path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z" />
+            </svg>
+            Bangkok, Thailand
+          </div>
+          <h1 id="name">Thant Sin Nyan<span>.</span></h1>
+          <p class="headline">
+            Data Analyst
+            <b>|</b>
+            Business Intelligence &amp; AI Automation
+          </p>
+          <p class="intro">
+            I work directly with business leaders at Asia Greatest Sky to turn operational data into
+            management dashboards and automated reports. I use SQL, Python and AI to help teams track
+            sales, spot overdue invoices and decide which customers to contact next.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M3 3v18h18M8 16v-5M13 16V5M18 16V8" />
+              </svg>
+              View Professional Projects
+            </a>
+            <a class="btn" href="Thant-Sin-Nyan-Resume.pdf" target="_blank" rel="noopener">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6" />
+              </svg>
+              View Resume
+            </a>
+          </div>
+          <div class="links socials">
+            <a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6/">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3ZM7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"
+                />
+              </svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/ThantSinNyan">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M9 22v-4q0-2 1-2c-4 0-7-2-7-6 0-1 .4-2.5 1.4-3.4C4 5 4 4 4.5 3 6 3 7 3.5 8 4c3-1 5-1 8 0q2-1 3.5-1 .7 1.6.1 3.5Q21 8 21 10c0 4-3 6-7 6q1 1 1 2v4M9 20c-6 1-4-3-7-3"
+                />
+              </svg>
+              GitHub
+            </a>
+            <a href="mailto:thantsinnyan@gmail.com">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6" />
+              </svg>
+              Email
+            </a>
+          </div>
+        </div>
+        <a
+          class="art"
+          href="#reporting"
+          aria-label="Explore the data warehouse layers and reporting workflow"
+        >
+          <img
+            src="assets/layers.svg"
+            width="540"
+            height="440"
+            fetchpriority="high"
+            alt="Bronze stores source records, Silver validates them and Gold prepares reporting data."
+          />
+        </a>
+      </section>
+      <section id="projects" class="work band" aria-labelledby="work-title">
+        <div class="wrap">
+          <div class="heading">
+            <div>
+              <small>Business intelligence &amp; automation</small>
+              <h2 id="work-title">Professional Projects</h2>
+            </div>
+            <a href="#personal" class="jump">
+              Personal projects
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z" />
+              </svg>
+            </a>
+          </div>
+          <div id="choices" aria-label="Professional projects">
+            <a href="#executive">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M3 3h7v8H3ZM14 3h7v5h-7ZM3 15h7v6H3ZM14 12h7v9h-7Z" />
+              </svg>
+              Executive BI
+            </a>
+            <a href="#sales">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="m2 17 7-7 4 4 9-9m-6 0h6v6" />
+              </svg>
+              Sales monitoring
+            </a>
+            <a href="#follow-up">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M14 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M11.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 3.3a4 4 0 0 1 0 7.5m1 3.4q5 1 5 6.8"
+                />
+              </svg>
+              Customer follow-up
+            </a>
+            <a href="#retention">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M2 12h4l4-10 4 20 4-10h4" />
+              </svg>
+              Retention
+            </a>
+            <a href="#auth">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"
+                />
+              </svg>
+              Authentication
+            </a>
+          </div>
+          <article id="executive" class="panel" aria-labelledby="executive-title">
+            <div class="overview">
+              <div class="state executive">Operational internal reporting workflow</div>
+              <h3 id="executive-title">Automated Business Intelligence Reporting System</h3>
+              <p>
+                A daily briefing brings sales, payments, receivables and stock levels together. Management
+                can review exceptions and decide what needs attention first.
+              </p>
+            </div>
+            <div class="demo">
+              <div class="demo-label">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M21 6a9 4 0 1 1-18 0 9 4 0 1 1 18 0ZM3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 0 0 18 0"
+                  />
+                </svg>
+                Demonstration using synthetic data — no confidential company information.
+              </div>
+              <div class="mount"></div>
+              <noscript>Enable JavaScript to explore this demonstration.</noscript>
+            </div>
+            <details class="case">
+              <summary>Executive BI case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    Managers had to check several spreadsheets and systems each morning to see daily
+                    performance and outstanding invoices.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I designed the workflow, prepared structured reports and checked totals and exceptions
+                    before management review.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    SQL queries retrieve MySQL records. Python reconciles payments, groups open invoices
+                    by age and flags stock risks. ChatGPT helps draft action summaries from checked data.
+                    n8n delivers the report by email.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    Managers spend less time assembling reports and can see overdue balances, inventory
+                    issues and customer follow-ups in one place.
+                  </p>
+                </div>
+              </div>
+              <p class="tags">Python · SQL · MySQL · n8n · ChatGPT · Automated email</p>
+            </details>
+          </article>
+          <article id="sales" class="panel" aria-labelledby="sales-title">
+            <div class="overview">
+              <div class="state sales">Operational internal reporting workflow</div>
+              <h3 id="sales-title">Automated Sales Performance Monitoring</h3>
+              <p>
+                Recurring summaries compare revenue with targets, previous periods and the sales mix
+                across customers.
+              </p>
+            </div>
+            <div class="demo">
+              <div class="demo-label">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M21 6a9 4 0 1 1-18 0 9 4 0 1 1 18 0ZM3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 0 0 18 0"
+                  />
+                </svg>
+                Demonstration using synthetic data — no confidential company information.
+              </div>
+              <div class="mount"></div>
+              <noscript>Enable JavaScript to explore this demonstration.</noscript>
+            </div>
+            <details class="case">
+              <summary>Sales case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    Management needed a consistent way to see sales progress and compare results with
+                    business targets.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I organized sales data into recurring daily, weekly and monthly summaries and set up
+                    delivery to management.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    I used SQL and Python to group sales by customer and reporting period, compare actuals
+                    with targets, and prepare month-to-date and historical comparisons. n8n schedules the
+                    email reports.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    The same view across periods helps managers spot changes in sales and identify where
+                    to investigate a shortfall.
+                  </p>
+                </div>
+              </div>
+              <p class="tags">SQL · Python · Excel · n8n · Reporting automation</p>
+            </details>
+          </article>
+          <article id="follow-up" class="panel" aria-labelledby="follow-up-title">
+            <div class="overview">
+              <div class="state follow-up">Operational internal reporting workflow</div>
+              <h3 id="follow-up-title">Customer Follow-up and Action Reporting System</h3>
+              <p>
+                A prioritized list shows which orders, quotations and customer requests need a response
+                today.
+              </p>
+            </div>
+            <div class="demo">
+              <div class="demo-label">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M21 6a9 4 0 1 1-18 0 9 4 0 1 1 18 0ZM3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 0 0 18 0"
+                  />
+                </svg>
+                Demonstration using synthetic data — no confidential company information.
+              </div>
+              <div class="mount"></div>
+              <noscript>Enable JavaScript to explore this demonstration.</noscript>
+            </div>
+            <details class="case">
+              <summary>Follow-up case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    Unresolved actions were difficult to prioritize across customer activity, quotations
+                    and outstanding orders.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I organized customer activity and outstanding items into a structured management
+                    report with due dates and suggested next steps.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    Python and SQL organize order and quotation status, flag overdue items and assign
+                    priorities. AI assists with drafting next actions for review before automated
+                    reporting.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    Managers can decide who needs a response first. This report tracks open tasks. The
+                    separate retention prototype examines changes in purchasing behavior.
+                  </p>
+                </div>
+              </div>
+              <p class="tags">Python · SQL · AI-assisted analysis · Workflow automation</p>
+            </details>
+          </article>
+          <article id="retention" class="panel" aria-labelledby="retention-title">
+            <div class="overview">
+              <div class="state retention">In development</div>
+              <h3 id="retention-title">Customer Retention and Potential Customer Loss Analysis</h3>
+              <p>
+                I’m exploring whether changes in buying frequency, spending and engagement can help
+                identify customers who may need a check-in.
+              </p>
+            </div>
+            <div class="demo">
+              <div class="demo-label">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M21 6a9 4 0 1 1-18 0 9 4 0 1 1 18 0ZM3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 0 0 18 0"
+                  />
+                </svg>
+                Demonstration using synthetic data — no confidential company information.
+              </div>
+              <div class="mount"></div>
+              <noscript>Enable JavaScript to explore this demonstration.</noscript>
+            </div>
+            <details class="case">
+              <summary>Retention case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    A customer can gradually reduce purchases without an open order or overdue follow-up
+                    to alert the team.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I’m developing ways to compare recent purchasing activity with each customer’s own
+                    history.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    The proposed analysis covers last purchase date, order frequency, changes in spending,
+                    inactivity and engagement history. The example uses simple rules to group fictional
+                    accounts.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    The aim is to give staff a reason to investigate a change and choose a follow-up. No
+                    predictive model has been deployed or validated.
+                  </p>
+                </div>
+              </div>
+              <p class="tags">Prototype · Customer segmentation · Purchase history</p>
+            </details>
+          </article>
+          <article id="auth" class="panel" aria-labelledby="auth-title">
+            <div class="overview">
+              <div class="state auth">Professional website improvement work</div>
+              <h3 id="auth-title">Corporate Website and Authentication Improvements</h3>
+              <p>
+                I maintained the corporate website and helped improve the login experience, Google Sign-In
+                integration and authentication security.
+              </p>
+            </div>
+            <div class="demo">
+              <div class="demo-label">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"
+                  />
+                </svg>
+                Demonstration using synthetic data — no confidential company information.
+              </div>
+              <div class="mount"></div>
+              <noscript>Enable JavaScript to explore this demonstration.</noscript>
+            </div>
+            <details class="case">
+              <summary>Authentication case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    Users needed a clear sign-in process and a way to recover when authentication failed.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I maintained frontend pages, improved login screens, supported Google Sign-In
+                    integration and helped troubleshoot authentication issues.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    I worked on the website interface and supported the implementation and testing of
+                    authentication changes. The diagram below illustrates a generic sign-in flow.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    A clearer login page and useful feedback help people understand when they’ve signed in
+                    and how to retry if a check fails.
+                  </p>
+                </div>
+              </div>
+              <p class="tags">Frontend maintenance · Google Sign-In · Authentication</p>
+            </details>
+          </article>
+          <section class="architecture" id="reporting" aria-labelledby="pipeline-title">
+            <div class="arch-title">
+              <div>
+                <small>Reporting automation</small>
+                <h3 id="pipeline-title">From business data to management review</h3>
+              </div>
+              <p>
+                Simplified illustration of the reporting process. Company systems and internal
+                configurations remain private.
+              </p>
+            </div>
+            <ol class="pipeline">
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5" />
+                </svg>
+                Business data sources
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M21 6a9 4 0 1 1-18 0 9 4 0 1 1 18 0ZM3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 0 0 18 0"
+                  />
+                </svg>
+                Database and SQL queries
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18" />
+                </svg>
+                Python data processing
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="m8 12 3 3 6-7M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z" />
+                </svg>
+                Data validation
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M10 3q1 10 9 10-8 1-9 9-1-8-9-9 8 0 9-10ZM19 2v6m-3-3h6" />
+                </svg>
+                AI-assisted analysis
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6" />
+                </svg>
+                Report generation
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6" />
+                </svg>
+                Automated email delivery
+              </li>
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M14 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M11.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 3.3a4 4 0 0 1 0 7.5m1 3.4q5 1 5 6.8"
+                  />
+                </svg>
+                Management review
+              </li>
+            </ol>
+            <details>
+              <summary>How I check reports and protect the data</summary>
+              <div class="story">
+                <div>
+                  <h4>Accuracy before analysis</h4>
+                  <p>
+                    Bronze preserves source records. In Silver, SQL and Python standardize amounts and
+                    flag mismatches. Gold groups the checked data for reporting. For example, a missing
+                    payment stays unresolved until someone can verify it. Treating it as zero would
+                    overstate the balance due.
+                  </p>
+                </div>
+                <div>
+                  <h4>Reliable delivery and human review</h4>
+                  <p>
+                    Scheduled reports give management a consistent view. I check totals and AI-assisted
+                    drafts before review, keep sensitive details out of public examples and limit reports
+                    to their intended audience. Managers decide how to act on each exception.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section class="wrap band" id="experience">
+        <div class="heading">
+          <div>
+            <small>Career history</small>
+            <h2>Experience</h2>
+          </div>
+        </div>
+        <article class="job">
+          <div>
+            <h3>Asia Greatest Sky Co., Ltd.</h3>
+            <p>Bangkok, Thailand</p>
+          </div>
+          <div class="roles">
+            <div>
+              <div class="job-title">
+                <h4>
+                  Data Analyst &amp; Backend Developer
+                  <span>(Project-Based)</span>
+                </h4>
+                <span class="dates">September 2026 – Present</span>
+              </div>
+              <p>
+                After my internship, I continued working independently on specific projects. I work
+                directly with directors, the CEO, the managing director and HR management to define
+                requirements and review deliverables.
+              </p>
+              <ul>
+                <li>
+                  Plan and implement management reporting, AI-assisted automation and customer behavior
+                  analysis, including ongoing work on retention.
+                </li>
+                <li>Maintain the corporate website and support authentication improvements.</li>
+              </ul>
+            </div>
+            <div>
+              <div class="job-title">
+                <h4>Data Analyst &amp; Backend Intern</h4>
+                <span class="dates">March 2026 – August 2026</span>
+              </div>
+              <ul>
+                <li>
+                  Used SQL and Python to clean, validate and reconcile business data across the Bronze,
+                  Silver and Gold layers of a MySQL data warehouse.
+                </li>
+                <li>
+                  Prepared dashboards and automated recurring management reports with n8n and
+                  ChatGPT-assisted analysis.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="job">
+          <div>
+            <h3>Private Web3 Startup</h3>
+            <p>Freelance · Remote during university</p>
+          </div>
+          <div class="roles">
+            <div>
+              <div class="job-title">
+                <h4>Web3 Founder &amp; Operations Lead (DAO)</h4>
+                <span class="dates">June 2023 – September 2025</span>
+              </div>
+              <ul>
+                <li>
+                  Analyzed community engagement, prepared Excel and Google Sheets reports, and built
+                  Looker Studio dashboards.
+                </li>
+                <li>
+                  Coordinated digital campaigns, partnerships and project activities with an international
+                  team.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </section>
+      <section class="wrap band" id="personal">
+        <div class="heading">
+          <div>
+            <small>Independent &amp; team work</small>
+            <h2>Personal Projects</h2>
+          </div>
+        </div>
+        <div class="personal-grid">
+          <article class="project">
+            <div class="visual finance">
+              <img
+                loading="lazy"
+                src="assets/today.jpg"
+                alt="FinSud daily allowance and budgets"
+                width="412"
+                height="860"
+              />
+              <img
+                loading="lazy"
+                src="assets/map.jpg"
+                alt="Money Map spending overview"
+                width="412"
+                height="860"
+              />
+            </div>
+            <div class="project-copy">
+              <small>Deployed private beta · Personal project</small>
+              <h3>FinSud</h3>
+              <p>
+                An AI-assisted personal finance app that turns Thai payment slips into expense drafts and
+                estimates a daily safe-to-spend budget until payday.
+              </p>
+              <div class="tags">Next.js · Supabase · PostgreSQL · Gemini API · Vercel</div>
+              <div class="links"><a href="https://finsud.vercel.app/">View FinSud</a></div>
+            </div>
+            <details class="case">
+              <summary>FinSud case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    Receipts scattered across chats and screenshots make it hard to see what remains after
+                    bills.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I built Money Today and Money Map, connected Supabase Storage to a function that calls
+                    Gemini, and added manual and chat-based expense recording.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    Users confirm the extracted details before saving to PostgreSQL. Dashboards show
+                    category budgets, trends and upcoming bills. When an actual bill arrives, it replaces
+                    the estimate.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    The daily allowance helps people plan spending until payday. FinSud is a budgeting
+                    app. It has no bank login and processes no payments.
+                  </p>
+                </div>
+              </div>
+              <img
+                class="entry"
+                width="412"
+                height="860"
+                src="assets/entry.jpg"
+                loading="lazy"
+                alt="FinSud expense entry by upload, manual entry or chat"
+              />
+            </details>
+          </article>
+          <article class="project">
+            <div class="visual au">
+              <img
+                loading="lazy"
+                src="assets/portal.jpg"
+                alt="AU Research grant management portal sign-in screen"
+                width="1360"
+                height="920"
+              />
+            </div>
+            <div class="project-copy">
+              <small>University team project</small>
+              <h3>AU Research</h3>
+              <p>
+                A research grant portal for faculty, departments and reviewers to track applications,
+                revisions, documents and payment status.
+              </p>
+              <div class="tags">React · Supabase · PostgreSQL · Vercel</div>
+              <div class="links"><a href="https://auresearch.vercel.app/">View portal</a></div>
+            </div>
+            <details class="case">
+              <summary>AU Research case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    Researchers and reviewers need to keep track of supporting documents and decisions
+                    across departments.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I helped plan the project, design the interface and develop the submission workflow,
+                    including confirmation steps when reviewers return or reject an application.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    Applicants submit forms and supporting files. Reviewers assess assigned applications
+                    and can request revisions. Supabase handles sign-in, file storage and role-based
+                    PostgreSQL access.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    Applicants can follow each request from submission to payment, and reviewers can
+                    identify which files need a decision.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+          <article class="project">
+            <div class="visual split">
+              <img
+                loading="lazy"
+                src="assets/receipt.jpg"
+                alt="Simulated dinner receipt in SplitSafe"
+                width="412"
+                height="860"
+              />
+              <img
+                loading="lazy"
+                src="assets/balances.jpg"
+                alt="Guest balances and testnet settlement example"
+                width="412"
+                height="860"
+              />
+            </div>
+            <div class="project-copy">
+              <small>ETHGlobal Open Agents / HackMoney · Team prototype</small>
+              <h3>SplitSafe</h3>
+              <p>
+                An AI-assisted group expense tracker for scanning shared receipts, checking balances and
+                demonstrating settlements with testnet funds only.
+              </p>
+              <div class="tags">Next.js · Supabase · PostgreSQL · Gemini API</div>
+              <div class="links">
+                <a href="https://splitsafe.vercel.app/">Try SplitSafe</a>
+                <a href="https://ethglobal.com/showcase/splitsafe-j05j3">ETHGlobal</a>
+                <a href="https://github.com/ThantSinNyan/splitsafe">GitHub</a>
+              </div>
+            </div>
+            <details class="case">
+              <summary>SplitSafe case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>Shared receipts rarely show who paid or which participants still owe money.</p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I helped model groups, members and expenses in Supabase PostgreSQL and integrate
+                    Gemini with the Next.js app.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    Members invite others, enter or scan a bill and check the draft before saving. A
+                    server route extracts receipt fields, and the assistant answers questions about
+                    spending.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    The group can review balances in one place. Blockchain settlement uses demo dUSDC on
+                    the 0G Galileo testnet exclusively. No actual customer money changes hands.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+          <article class="project">
+            <div class="visual traco">
+              <img
+                src="assets/traco.svg"
+                loading="lazy"
+                width="560"
+                height="320"
+                alt="Concept diagram showing two product sources flowing into a shared catalog through an API"
+              />
+            </div>
+            <div class="project-copy">
+              <small>University team project · 2024</small>
+              <h3>Traco Eco</h3>
+              <p>
+                An e-commerce aggregation project bringing product information from external sources into
+                a shared interface.
+              </p>
+              <div class="tags">Requirements research · Interface design · API integration</div>
+            </div>
+            <details class="case">
+              <summary>Traco Eco case study</summary>
+              <div class="story">
+                <div>
+                  <h4>The problem</h4>
+                  <p>
+                    A product aggregator needs to present information consistently when different sources
+                    organize it in different ways.
+                  </p>
+                </div>
+                <div>
+                  <h4>My role</h4>
+                  <p>
+                    I worked with a four-person team on research, project planning, interface design and
+                    system documentation.
+                  </p>
+                </div>
+                <div>
+                  <h4>Implementation</h4>
+                  <p>
+                    I mapped product information to the planned interface and supported external API
+                    integration alongside the development team.
+                  </p>
+                </div>
+                <div>
+                  <h4>Value</h4>
+                  <p>
+                    The shared interface plan helped the team agree on what product details to display and
+                    how to organize them.
+                  </p>
+                </div>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
+      <div class="wrap credentials">
+        <section id="skills" class="band">
+          <div class="heading">
+            <div>
+              <small>Capabilities</small>
+              <h2>Professional skills</h2>
+            </div>
+          </div>
+          <dl>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M3 3v18h18M8 16v-5M13 16V5M18 16V8" />
+              </svg>
+              Data Analytics &amp; Business Intelligence
+            </dt>
+            <dd>
+              SQL, Python, Excel, Google Sheets, Power BI, Looker Studio, KPI reporting, data
+              visualization
+            </dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M21 6a9 4 0 1 1-18 0 9 4 0 1 1 18 0ZM3 6v12a9 4 0 1 0 18 0V6M3 12a9 4 0 0 0 18 0"
+                />
+              </svg>
+              Data Engineering
+            </dt>
+            <dd>
+              MySQL, PostgreSQL, Supabase, ETL/ELT concepts, data validation, Bronze/Silver/Gold data
+              warehouse architecture
+            </dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M10 3q1 10 9 10-8 1-9 9-1-8-9-9 8 0 9-10ZM19 2v6m-3-3h6" />
+              </svg>
+              AI &amp; Automation
+            </dt>
+            <dd>
+              n8n, ChatGPT, Gemini API, prompt engineering, AI-assisted coding, reporting automation,
+              human-in-the-loop review
+            </dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18" />
+              </svg>
+              Software Development
+            </dt>
+            <dd>React, Next.js, TypeScript, JavaScript, HTML, CSS, REST APIs, Git, GitHub, Vercel</dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M4 6h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V8q0-2 2-2ZM8 6V3h8v3M2 11q10 5 20 0M12 13v2"
+                />
+              </svg>
+              Business &amp; Project Management
+            </dt>
+            <dd>
+              Business analysis, requirements gathering, research, project coordination, stakeholder
+              communication, problem solving, process improvement
+            </dd>
+          </dl>
+        </section>
+        <section id="education" class="band">
+          <div class="heading">
+            <div>
+              <small>Education &amp; training</small>
+              <h2>Education</h2>
+            </div>
+          </div>
+          <dl>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="m1 9 11-6 11 6-11 6Zm4 3v5q7 6 14 0v-5M22 10v7" />
+              </svg>
+              B.Sc. Information Technology
+            </dt>
+            <dd>
+              Assumption University of Thailand
+              <br />
+              Informatics &amp; Data Science
+            </dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="m8 12 3 3 6-7M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0Z" />
+              </svg>
+              Google Data Analytics coursework
+            </dt>
+            <dd>
+              <a href="https://www.coursera.org/verify/OCUPM6DYW7RJ">
+                Foundations: Data, Data, Everywhere
+              </a>
+              <br />
+              Completed March 5, 2026 via Coursera. First course of the Professional Certificate program.
+            </dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15" />
+              </svg>
+              Exam preparation
+            </dt>
+            <dd>
+              AWS Certified AI Business Strategist
+              <br />
+              Preparation in progress
+            </dd>
+            <dt>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M14 21v-2a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v2M11.5 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 3.3a4 4 0 0 1 0 7.5m1 3.4q5 1 5 6.8"
+                />
+              </svg>
+              Languages
+            </dt>
+            <dd>Burmese (native), English (professional working proficiency), Thai (beginner)</dd>
+          </dl>
+        </section>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <div class="closing">
+          <div>
+            <small>Contact &amp; resume</small>
+            <h2>Get in touch</h2>
+            <p>
+              I’m based in Bangkok and interested in data analytics, business intelligence, data
+              engineering, AI automation, business analysis and project management.
+            </p>
+            <div class="email-row">
+              <a class="email" href="mailto:thantsinnyan@gmail.com">thantsinnyan@gmail.com</a>
+              <button type="button" aria-label="Copy email address" id="copy" hidden>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M9 9h12v12H9ZM5 15H3V3h12v2" />
+                </svg>
+              </button>
+              <span role="status" id="copy-status"></span>
+            </div>
+            <div class="links">
+              <a href="mailto:thantsinnyan@gmail.com">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 6l10 7L22 6" />
+                </svg>
+                Contact Me
+              </a>
+              <a href="https://www.linkedin.com/in/thant-sin-nyan-646a781b6/">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13A2.5 2.5 0 0 1 5.5 3ZM7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"
+                  />
+                </svg>
+                LinkedIn
+              </a>
+              <a href="https://github.com/ThantSinNyan">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                >
+                  <path
+                    d="M9 22v-4q0-2 1-2c-4 0-7-2-7-6 0-1 .4-2.5 1.4-3.4C4 5 4 4 4.5 3 6 3 7 3.5 8 4c3-1 5-1 8 0q2-1 3.5-1 .7 1.6.1 3.5Q21 8 21 10c0 4-3 6-7 6q1 1 1 2v4M9 20c-6 1-4-3-7-3"
+                  />
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+          <div class="recruit">
+            <h3>Recruiter resources</h3>
+            <details>
+              <summary>Professional summary</summary>
+              <p>
+                Information Technology graduate with hands-on experience transforming business data into
+                actionable insights, management dashboards and automated reporting systems. Experienced in
+                SQL, Python, business intelligence, AI-powered workflow automation and software
+                development. I work directly with business leaders to understand operational challenges,
+                develop practical solutions and support data-driven decision-making.
+              </p>
+            </details>
+            <a href="Thant-Sin-Nyan-Resume.pdf" target="_blank" rel="noopener">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M5 2h9l5 5v15H5ZM14 2v6h5M8 12h8M8 16h6" />
+              </svg>
+              View Resume
+            </a>
+            <a href="Thant-Sin-Nyan-Resume.pdf" download>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M4 16v5h16v-5M12 2v13m-6-6 6 6 6-6" />
+              </svg>
+              Download Resume
+            </a>
+            <a href="#projects">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path d="M3 3v18h18M8 16v-5M13 16V5M18 16V8" />
+              </svg>
+              View Professional Projects
+            </a>
+          </div>
+        </div>
+        <div class="base">
+          <a class="brand" href="#hero">
+            <img alt="" src="mark.svg" width="32" height="32" />
+            Thant Sin Nyan
+          </a>
+          <a href="#hero">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
