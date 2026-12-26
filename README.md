@@ -1,6 +1,6 @@
 # Thant Sin Nyan · Data Analyst
 
-[Portfolio](https://thantsinnyan.vercel.app/) · [Professional projects](https://thantsinnyan.vercel.app/#projects) · [Resume](https://thantsinnyan.vercel.app/Thant-Sin-Nyan-Resume.pdf)
+[Portfolio](https://thantsinnyan.vercel.app/) · [Power BI & Analytics](https://thantsinnyan.vercel.app/#power-bi) · [Resume](https://thantsinnyan.vercel.app/Thant-Sin-Nyan-Resume.pdf)
 
 This update preserves the original static HTML, CSS, self-hosted Manrope font, project screenshots and GitHub-to-Vercel workflow. All charts run locally in the browser. No API credentials, database, external scripts, account access or email service are required.
 
@@ -24,7 +24,7 @@ Open [localhost:3000](http://localhost:3000/). Rebuild and refresh after edits. 
 - `assets/examples.js` holds fictional data for the dashboards. `assets/portfolio.js` handles navigation, chart points, filters, inline email examples and sign-in illustrations. Keep all examples synthetic. Never include internal records, real report emails, credentials or company configuration.
 - Keep the reviewed one-page resume at `Thant-Sin-Nyan-Resume.pdf` in the repository root. When replacing it, match the dates, role descriptions, contact links and summary in the site. The view and download links use the same file.
 - The [Google Foundations course](https://www.coursera.org/verify/OCUPM6DYW7RJ) is a single completed course. AWS is exam preparation. Add further credentials only with evidence.
-- Professional views support direct links at `#executive`, `#sales`, `#follow-up`, `#retention` and `#auth`. The reporting diagram is at `#reporting`. Use Left, Right, Home and End to switch views by keyboard.
+- Analytics demos support direct links at `#executive`, `#sales`, `#follow-up` and `#retention`. The reporting diagram is at `#reporting`. Use Left, Right, Home and End to switch views by keyboard.
 
 ## Deploy to the existing Vercel domain
 

@@ -237,11 +237,6 @@ function retention(id) {
  <p class="insight">Example rules group accounts as inactive after 45 days without a purchase, slowing when orders or spend fall month over month, and steady otherwise. These flags prompt a review and do not predict customer loss.</p>`
   );
 }
-function auth(path) {
-  const valid = path === "Successful sign-in";
-  return `<ol class="auth-flow">${["Open sign-in page", "Choose Google Sign-In", "Verify identity response", valid ? "Start a session" : "Deny access", valid ? "Open account" : "Offer a retry"].map((label) => `<li>${label}</li>`).join("")}</ol><p>${valid ? "A valid response lets the application start a session and show the account page." : "If the check fails, the user stays signed out and can try again. The example does not request credentials."}</p>`;
-}
-
 function setup(id, title, sub, labels, render) {
   const root = one("#" + id + " .mount");
   root.innerHTML =
@@ -287,13 +282,6 @@ setup(
   accounts.map((a) => a.id),
   retention,
 );
-setup(
-  "auth",
-  "Generic sign-in flow",
-  "Illustration only · No account connection",
-  ["Successful sign-in", "Failed check"],
-  auth,
-);
 
 function inspectPoint(e) {
   const dot = e.target.closest(".dot");
@@ -303,7 +291,7 @@ function inspectPoint(e) {
   for (const button of all(".dot", chart)) button.setAttribute("aria-pressed", String(button === dot));
 }
 for (const event of ["pointerover", "focusin", "click"])
-  one("#projects").addEventListener(event, inspectPoint);
+  one("#power-bi").addEventListener(event, inspectPoint);
 
 // Every preview and expanded sheet uses the same synthetic inputs as the live demo.
 function reportData(project, index) {
@@ -433,25 +421,9 @@ function reportData(project, index) {
       };
       break;
     }
-    case "auth":
-      sheet = {
-        title: index ? "Failed identity check" : "Sign-in workflow",
-        flow: [
-          "Sign-in page",
-          "Google Sign-In",
-          "Identity check",
-          index ? "Access denied" : "Session started",
-          index ? "Offer retry" : "Open account",
-        ],
-        description: index
-          ? "A failed check keeps the visitor signed out and offers a way to retry."
-          : "A successful identity check starts a session and opens the account. This illustration has no account connection.",
-      };
-      break;
   }
   const pairs = (rows) => rows.map((row) => row.join(" ")).join(", ");
   const values = [];
-  if (sheet.flow) values.push(sheet.flow.join(", "));
   if (sheet.metrics) values.push(pairs(sheet.metrics));
   if (sheet.trend) {
     const [title, labels, series] = sheet.trend;
@@ -575,64 +547,39 @@ function reportGraphic(project, index) {
   content +=
     [13, 22, 34].map((h, i) => box(24 + i * 12, 54 - h, 9, h, "#fff", 1)).join("") +
     label(76, 49, s.title, 33, "white", 800);
-  content += label(935, 46, s.flow ? "Illustration" : s.date || reportDate, 19, "white", 650, "end");
-  if (s.flow) {
-    content +=
-      box(18, 94, 924, 437) + label(480, 145, "Generic authentication flow", 28, ink, 800, "middle");
-    s.flow.forEach((name, i) => {
-      const x = 115 + 182 * i;
-      if (i < 4)
-        content += `<path d="M${x + 40} 261h100l-10 -9m10 9-10 9" stroke="#9aabc3" fill="none" stroke-width="4"/>`;
+  content += label(935, 46, s.date || reportDate, 19, "white", 650, "end");
+  content += s.metrics
+    .map(([key, value], i) =>
+      groupAt(
+        18 + 312 * i,
+        90,
+        box(0, 0, 300, 87) +
+          box(0, 10, 5, 66, accent, 2) +
+          label(18, 27, key, 18, muted) +
+          label(18, 67, value, 33, ink, 800),
+      ),
+    )
+    .join("");
+  if (s.detail) {
+    content += box(18, 190, 924, 388);
+    const columns = [40, 183, 419, 645, 800];
+    ["Account", "Status", "Pending action", "Due", "Priority"].forEach(
+      (v, i) => (content += label(columns[i], 228, v, 19, accent, 800)),
+    );
+    s.detail.forEach((row, i) => {
+      const y = 273 + i * 49;
       content +=
-        `<circle cx="${x}" cy="261" r="39" fill="${i >= 3 && index ? "#a34321" : accent}"/>` +
-        label(x, 271, i + 1, 30, "white", 800, "middle") +
-        label(x, 334, name, 20, ink, 720, "middle");
+        rule(36, y - 31, 885) +
+        [0, 1, 3, 4, 5]
+          .map((key, j) => label(columns[j], y, row[key], 18, j === 4 ? accent : ink, 650))
+          .join("");
     });
-    content +=
-      box(67, 405, 826, 70, "var(--wash)") +
-      label(
-        480,
-        449,
-        index ? "No session created · Retry available" : "Identity verified · Access granted",
-        24,
-        accent,
-        750,
-        "middle",
-      );
   } else {
-    content += s.metrics
-      .map(([key, value], i) =>
-        groupAt(
-          18 + 312 * i,
-          90,
-          box(0, 0, 300, 87) +
-            box(0, 10, 5, 66, accent, 2) +
-            label(18, 27, key, 18, muted) +
-            label(18, 67, value, 33, ink, 800),
-        ),
-      )
-      .join("");
-    if (s.detail) {
-      content += box(18, 190, 924, 388);
-      const columns = [40, 183, 419, 645, 800];
-      ["Account", "Status", "Pending action", "Due", "Priority"].forEach(
-        (v, i) => (content += label(columns[i], 228, v, 19, accent, 800)),
-      );
-      s.detail.forEach((row, i) => {
-        const y = 273 + i * 49;
-        content +=
-          rule(36, y - 31, 885) +
-          [0, 1, 3, 4, 5]
-            .map((key, j) => label(columns[j], y, row[key], 18, j === 4 ? accent : ink, 650))
-            .join("");
-      });
-    } else {
-      content += groupAt(18, 190, s.trend ? drawTrend(s.trend) : drawBars(s.bars, false));
-      content += groupAt(560, 190, drawRing(s.ring));
-      content += groupAt(18, 444, s.grid ? drawGrid(s.grid) : drawBars(s.bars, true));
-    }
+    content += groupAt(18, 190, s.trend ? drawTrend(s.trend) : drawBars(s.bars, false));
+    content += groupAt(560, 190, drawRing(s.ring));
+    content += groupAt(18, 444, s.grid ? drawGrid(s.grid) : drawBars(s.bars, true));
   }
-  return `<svg viewBox="0 0 960 628" aria-hidden="true" class="report-image" font-family="Manrope,Arial,sans-serif">${content}${box(0, 592, 960, 36, "var(--wash)", 0)}${label(19, 617, s.flow ? "Illustration only" : "Synthetic data", 16, muted, 700)}${label(939, 617, project.pages[index], 16, muted, 700, "end")}</svg>`;
+  return `<svg viewBox="0 0 960 628" aria-hidden="true" class="report-image" font-family="Manrope,Arial,sans-serif">${content}${box(0, 592, 960, 36, "var(--wash)", 0)}${label(19, 617, "Synthetic data", 16, muted, 700)}${label(939, 617, project.pages[index], 16, muted, 700, "end")}</svg>`;
 }
 
 // Project gallery. Keep the original articles readable when scripting is unavailable.
@@ -641,7 +588,7 @@ const viewer = one("#report-viewer");
 const body = one(".viewer-body", viewer);
 const pages = one(".report-pages", viewer);
 const closeButton = one(".close-viewer", viewer);
-const categories = ["All", "Power BI style", "Customer analytics", "Web"];
+const categories = ["All", "Power BI style", "Customer analytics"];
 const projects = [
   {
     id: "executive",
@@ -686,21 +633,9 @@ const projects = [
     tags: ["Python", "SQL", "AI-assisted analysis"],
     pages: ["Priorities", "Action list"],
   },
-  {
-    id: "auth",
-    category: 3,
-    title: "Website Authentication",
-    theme: "slate",
-    description:
-      "A walkthrough of login improvements, Google Sign-In support and the steps after a failed check.",
-    finding: "A failed identity check leaves the user signed out and offers a retry.",
-    tags: ["Frontend", "Google Sign-In"],
-    pages: ["Sign-in", "Failed check"],
-  },
 ];
 
 const disclaimer = one("#executive .demo-label").textContent.trim();
-const labels = ["", "Power BI style", "Customer analytics", "Web development"];
 for (const project of projects) {
   project.article = one("#" + project.id);
   project.article.hidden = true;
@@ -721,12 +656,12 @@ deck.innerHTML = projects
     (p) => `<article class="analysis-card ${p.theme}" aria-labelledby="title-${p.id}">
 <button type="button" class="report-cover" aria-label="Preview ${p.title}" aria-haspopup="dialog">${p.screens[0]}<span>${viewIcon} ${p.pages.length} pages</span></button>
 <div class="report-info">
-<small>${labels[p.category]}${p.id === "retention" ? " · In development" : ""}</small>
+<small>${categories[p.category]}${p.id === "retention" ? " · In development" : ""}</small>
 <h3 id="title-${p.id}">${p.title}</h3>
 <p>${p.description}</p>
-<p class="takeaway">${p.id !== "auth" ? "<strong>Sample insight</strong> " : ""}${p.finding}</p>
+<p class="takeaway"><strong>Sample insight</strong> ${p.finding}</p>
 <div class="tools-used">${p.tags.map((tag) => `<span>${tag}</span>`).join("")}</div>
-<div class="report-links"><a class="open-report" href="#${p.id}" aria-haspopup="dialog">${p.id === "auth" ? "View workflow" : "View dashboard"}</a>
+<div class="report-links"><a class="open-report" href="#${p.id}" aria-haspopup="dialog">View dashboard</a>
 <button type="button" class="read-case" aria-haspopup="dialog">Case study</button></div></div></article>`,
   )
   .join("");
@@ -762,7 +697,6 @@ function changePage(index) {
     sheet.innerHTML = `<div class="demo-label">${disclaimer}</div><div class="graphic-frame"><button type="button" class="sheet-zoom" aria-label="Zoom report" aria-pressed="false">${screens[pageIndex]}</button></div>
     <div class="graphic-note"><p>${description}</p><span class="sr">${values}</span><button type="button" class="open-demo">Try the filters</button></div>`;
     const zoom = one(".sheet-zoom", sheet);
-    if (current.id === "auth") one(".open-demo", sheet).textContent = "Try the workflow";
     zoom.onclick = () => zoom.setAttribute("aria-pressed", String(sheet.classList.toggle("zoomed")));
     one(".open-demo", sheet).onclick = () => {
       changePage(screens.length);
@@ -779,7 +713,6 @@ function changePage(index) {
     const selected = {
       sales: current.pages[index],
       executive: index ? "Overdue only" : "All invoices",
-      auth: index ? "Failed check" : "Successful sign-in",
     }[current.id];
     if (selected)
       all(".filters button", article)
@@ -813,7 +746,7 @@ function openProject(project, study = false, trigger = null) {
   if (trigger) {
     priorHash = location.hash;
     history.replaceState(null, "", "#" + project.id);
-  } else priorHash = "#projects";
+  } else priorHash = "#power-bi";
   viewer.showModal();
   closeButton.focus({ preventScroll: true });
 }
@@ -860,6 +793,7 @@ viewer.onkeydown = (e) => {
 function syncProject() {
   const target = projects.find((p) => location.hash === "#" + p.id);
   if (current) closeProject(false);
+  if (location.hash === "#reporting") one("#reporting").open = true;
   if (target) {
     if (cards[projects.indexOf(target)].hidden) chooseFilter(0);
     gallery.scrollIntoView({ block: "start" });

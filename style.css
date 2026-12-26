@@ -151,7 +151,6 @@ small,
 .status,
 .links,
 .btn,
-.jump,
 .dates,
 nav,
 .recruit a,
@@ -181,8 +180,7 @@ small {
   margin-bottom: 32px;
 }
 .heading small,
-footer small,
-.arch-title small {
+footer small {
   margin-bottom: 9px;
 }
 .top {
@@ -201,7 +199,6 @@ nav,
 .btn,
 .links a,
 .email-row,
-.jump,
 .recruit a,
 #menu-toggle {
   display: flex;
@@ -285,7 +282,7 @@ nav {
   grid-template-columns: 1.18fr 1fr;
   align-items: center;
   gap: 2%;
-  padding: clamp(55px, 5.5vw, 90px) 0;
+  padding: clamp(36px, 4vw, 58px) 0;
 }
 #about > div {
   position: relative;
@@ -317,7 +314,6 @@ nav {
 }
 h1 span,
 .headline b,
-.jump,
 dd a,
 summary,
 .links a {
@@ -349,13 +345,11 @@ summary,
   gap: 6px 25px;
   margin-top: 18px;
 }
-.links a,
-.jump {
+.links a {
   gap: 8px;
   min-height: 40px;
 }
-.links a:hover,
-.jump:hover,
+.links a:hover:hover,
 dd a,
 .email:hover {
   text-decoration: underline;
@@ -369,6 +363,8 @@ dd a,
 }
 .art {
   display: block;
+  width: min(100%, 340px);
+  justify-self: center;
 }
 .art img {
   transition: transform 0.25s;
@@ -380,15 +376,15 @@ dd a,
   background: white;
   border-block: 1px solid var(--line);
 }
-/* Professional project gallery */
-#projects > .wrap > .heading {
+/* Power BI and analytics gallery */
+#power-bi > .wrap > .heading {
   margin-bottom: 12px;
 }
 .gallery-intro {
   max-width: 83ch;
   line-height: 1.65;
 }
-#projects {
+#power-bi {
   scroll-margin-top: calc(14px - clamp(52px, 5.4vw, 84px));
 }
 .project-filters {
@@ -422,33 +418,28 @@ dd a,
 }
 .project-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px 20px;
 }
-#projects .ocean {
+#power-bi .ocean {
   --accent: #1a54b5;
   --secondary: #37ace4;
   --wash: #dceafb;
 }
-#projects .jade {
+#power-bi .jade {
   --accent: #00665a;
   --secondary: #36ba9e;
   --wash: #dcefeb;
 }
-#projects .plum {
+#power-bi .plum {
   --accent: #67449d;
   --secondary: #b19aea;
   --wash: #eee8fc;
 }
-#projects .amber {
+#power-bi .amber {
   --accent: #9b451d;
   --secondary: #e6a35d;
   --wash: #f9ebdd;
-}
-#projects .slate {
-  --accent: #254666;
-  --secondary: #4782a2;
-  --wash: #e5eef6;
 }
 .analysis-card {
   display: flex;
@@ -780,9 +771,6 @@ body:has(#report-viewer[open]) {
   flex: none;
 }
 @media (max-width: 1060px) {
-  .project-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .report-pages button {
     flex-direction: column;
     justify-content: center;
@@ -948,12 +936,6 @@ body:has(#report-viewer[open]) {
 .state.retention:before {
   background: #d9731c;
 }
-.state.auth {
-  color: var(--blue);
-}
-.state.auth:before {
-  background: var(--blue);
-}
 .overview h3 {
   margin: 9px 0;
 }
@@ -986,13 +968,11 @@ body:has(#report-viewer[open]) {
 .filters,
 .chart figcaption,
 .bar,
-.arch-title,
 .base {
   display: flex;
   align-items: center;
 }
 .toolbar,
-.arch-title,
 .base {
   justify-content: space-between;
   gap: 20px;
@@ -1092,8 +1072,7 @@ table,
 .span {
   grid-column: 1/-1;
 }
-.insight,
-.auth-flow + p {
+.insight {
   font-size: 0.95rem;
   margin: 17px 0 4px;
 }
@@ -1320,18 +1299,16 @@ details[open] > summary:after {
   color: #475a77;
 }
 .architecture {
-  margin-top: 46px;
-  padding: clamp(26px, 3.5vw, 50px);
+  margin-top: 30px;
+  padding: 11px clamp(16px, 3.5vw, 38px);
   background: #10244c;
-  border-radius: 18px;
+  border-radius: 12px;
   color: white;
 }
-.arch-title {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  gap: 5%;
+.architecture[open] {
+  padding-bottom: 24px;
 }
-.architecture :is(small, summary),
+.architecture summary,
 footer small {
   color: #b3ceff;
 }
@@ -1339,8 +1316,7 @@ footer small {
 footer p {
   color: #dce6ff;
 }
-.pipeline,
-.auth-flow {
+.pipeline {
   display: grid;
   list-style: none;
   grid-template-columns: repeat(8, 1fr);
@@ -1348,8 +1324,7 @@ footer p {
   gap: 18px;
   margin: 36px 0;
 }
-.pipeline li,
-.auth-flow li {
+.pipeline li {
   position: relative;
   font-size: 0.88rem;
   font-weight: 700;
@@ -1365,24 +1340,22 @@ footer p {
   width: 24px;
   margin-bottom: 14px;
 }
-.pipeline li:not(:last-child):after,
-.auth-flow li:not(:last-child):after {
+.pipeline li:not(:last-child):after {
   content: "→";
   position: absolute;
   right: -13px;
   top: 11px;
   font: 1.2rem Arial;
 }
-.architecture details {
+.architecture summary {
+  min-height: 44px;
+}
+.architecture .story {
   border-top: 1px solid #4f6388;
-  padding-top: 10px;
+  padding-block: 20px 0;
 }
-.auth-flow {
-  grid-template-columns: repeat(5, 1fr);
-  margin: 16px 0;
-}
-.auth-flow li {
-  font-size: 1rem;
+.architecture .story h3 {
+  font-size: 1.1rem;
 }
 .job {
   display: grid;
@@ -1428,8 +1401,12 @@ footer p {
   font-weight: 710;
   display: block;
 }
-#personal {
-  border-block: 1px solid var(--line);
+#projects {
+  border-top: 1px solid var(--line);
+}
+#experience {
+  border-top: 1px solid var(--line);
+  padding-bottom: 24px;
 }
 .personal-grid,
 .credentials {
@@ -1515,6 +1492,9 @@ footer p {
 .credentials {
   gap: 0 8%;
 }
+.credentials > section {
+  padding-top: 42px;
+}
 .credentials dt {
   font-weight: 800;
   display: flex;
@@ -1572,16 +1552,6 @@ footer a:hover {
 .recruit h3 {
   font-size: 1.45rem;
   margin: 14px 0 20px;
-}
-.recruit details {
-  border-top: 1px solid #415273;
-}
-.recruit summary {
-  color: white;
-  min-height: 56px;
-}
-.recruit summary:hover {
-  color: #b9d1ff;
 }
 .recruit a {
   gap: 10px;
@@ -1775,7 +1745,7 @@ footer a:hover {
   }
   #about {
     display: block;
-    padding: 46px 0 12px;
+    padding: 34px 0 30px;
   }
   h1 {
     font-size: clamp(2.3rem, 10.9vw, 4rem);
@@ -1803,8 +1773,7 @@ footer a:hover {
     gap: 6px 20px;
   }
   .art {
-    max-width: 370px;
-    margin: 15px auto 0;
+    display: none;
   }
   .band {
     padding: 46px 0;
@@ -1814,9 +1783,6 @@ footer a:hover {
     flex-direction: column;
     gap: 4px;
     margin-bottom: 22px;
-  }
-  .jump {
-    display: none;
   }
   .overview h3 {
     text-wrap: pretty;
@@ -1838,7 +1804,6 @@ footer a:hover {
   .personal-grid,
   .credentials,
   .job,
-  .arch-title,
   .story,
   .closing,
   .tasks tbody {
@@ -1869,14 +1834,9 @@ footer a:hover {
   .tile {
     padding: 15px;
   }
-  .arch-title,
   .job,
   .closing {
     gap: 18px;
-  }
-  .architecture {
-    padding: 24px;
-    margin-top: 34px;
   }
   .pipeline {
     grid-template-columns: 1fr 1fr;
@@ -1884,17 +1844,6 @@ footer a:hover {
     margin: 22px 0;
   }
   .pipeline li:nth-child(even):not(:last-child):after {
-    content: "↓";
-    right: 0;
-  }
-  .auth-flow {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-  .auth-flow li {
-    padding: 12px 20px 10px 0;
-  }
-  .auth-flow li:not(:last-child):after {
     content: "↓";
     right: 0;
   }
@@ -1987,9 +1936,6 @@ footer a:hover {
   }
   .bar strong {
     width: 64px;
-  }
-  .architecture {
-    padding: 22px 18px;
   }
   .personal-grid {
     gap: 34px;

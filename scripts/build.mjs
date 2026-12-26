@@ -24,10 +24,10 @@ const files = new Set([
 const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
 assert.equal(new Set(ids).size, ids.length, "Duplicate section ID");
 assert.equal(html.match(/<h1[ >]/g).length, 1);
-assert.equal(html.match(/class="case"/g).length, 9);
+assert.equal(html.match(/class="case"/g).length, 8);
 assert.equal(
   html.match(/Demonstration using synthetic data — no confidential company information\./g).length,
-  5,
+  4,
 );
 assert.ok(!/February 2026 - Present|Feb 2026 – Present|undefined|ICON\(/.test(html));
 JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
@@ -55,7 +55,7 @@ for (const file of files) {
   copyFileSync(file, dest);
 }
 console.log(
-  "Verified 9 case studies, 5 labeled demos, internal URLs, chart totals and accessibility references. Staged " +
+  "Verified 8 case studies, 4 labeled demos, internal URLs, chart totals and accessibility references. Staged " +
     files.size +
     " public files in dist/.",
 );
