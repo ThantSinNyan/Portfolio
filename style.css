@@ -1509,6 +1509,40 @@ footer p {
 .credentials dd {
   padding: 0 0 18px 29px;
 }
+.diploma-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+.diploma-highlights strong {
+  padding: 3px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #edf3ff;
+  color: var(--blue);
+  font-size: 0.875rem;
+}
+.diploma details {
+  margin-top: 8px;
+}
+.diploma-results {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.diploma-results li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin: 0;
+  padding: 5px 0;
+  border-top: 1px solid var(--line);
+}
+.diploma-results strong {
+  color: var(--ink);
+}
 footer {
   background: #101d38;
   color: white;
